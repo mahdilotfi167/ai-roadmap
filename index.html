@@ -16,13 +16,58 @@ footer{justify-content:center;padding:20px;font-size:13px;color:#53617a}
 dialog{border:none;color:inherit;width:min(535px,95vw);padding:0;border-radius:17px;max-height:88dvh;box-shadow:0 16px 70px #16264533}dialog::backdrop{background:#0e1e3c66}article{padding:24px;line-height:2}.actions{justify-content:space-between;position:sticky;top:0;background:white;z-index:2;padding:14px 21px;border-bottom:1px solid #e1e6ef;color:#4a6081;font-size:13px}.close{font:26px Arial;background:#eef2f8;border-radius:50%;width:34px;height:34px}h2{font-size:23px;margin:0 0 6px;line-height:1.6}h3{font-size:16px;margin:20px 0 4px}p{margin:5px 0 13px}.tip{background:#fff7d7;padding:12px 16px;border-radius:9px;font-size:14px}.primary{background:var(--blue);color:white;border-radius:9px;padding:9px 16px;font-weight:bold;width:100%}.primary:hover{background:#133fb3;color:white}.item{padding:13px 0;border-bottom:1px solid #dfe5ec}.item a{overflow-wrap:anywhere;color:#184ebf;text-decoration:none;font-weight:bold;display:block}.item a:hover{text-decoration:underline}small{color:#56698a}.item .chapter{display:inline-block;font-size:12px;background:#edf3ff;margin:3px;border-radius:5px;padding:2px 7px}.filters{display:flex;gap:8px;margin:12px 0}input,select{min-width:0;border:1px solid #b5c3d7;border-radius:8px;padding:8px;background:white}input{flex:1}.jump{display:block;color:#154cb5;text-align:right;padding:6px 0}
 @media(max-width:800px){.plane{display:none}nav{gap:15px}.track{width:65px}.node{font-size:14px}.core{font-size:16px}.node i{right:6px}}
 @media(max-width:680px){nav{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:10px}.brand{font-size:15px}.brand svg{width:31px;height:31px}.meter{order:1}.track{width:53px}header button{order:2;height:46px;font-size:12px;margin:auto}.hero{padding:24px 8px 19px}.hero p{font-size:13px}.legend{gap:11px;font-size:11px}.key{width:12px;height:12px}section{display:grid;grid-template-columns:48% 48%;grid-template-rows:auto auto;height:auto;padding:22px 0 26px;gap:19px 4%}.core{z-index:1;grid-column:1/3;grid-row:1;width:65%;justify-self:center;min-height:54px}.wires{display:none}.stack{position:relative;gap:11px}.stack:before{content:"";position:absolute;left:50%;height:calc(100% + 19px);bottom:0;border-left:2px dashed var(--blue)}.node:not(.core){font-size:12px;padding:4px 16px;min-height:51px}.node i{width:11px;height:11px;right:4px}.stack .node:first-child:before{content:"";position:absolute;bottom:calc(100% + 19px);width:20%;border-top:2px dashed var(--blue)}.stack:last-child .node:first-child:before{left:50%}.stack:first-of-type .node:first-child:before{right:50%}article{padding:17px}footer{flex-wrap:wrap}}
+#news{width:min(926px,92%);margin:44px auto;scroll-margin:20px}
+#news strong,#news a{color:var(--blue)}
+#news h2{margin:6px 0;font-size:clamp(20px,4vw,27px)}
+#news p{line-height:2;max-width:76ch}
+#news details{background:white;border:1px solid #ccd5e5;margin:10px 0;border-radius:12px}
+#news summary{padding:16px;cursor:pointer;font-weight:bold}
+#news summary::marker{color:var(--blue)}
+#news details div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;padding:0 14px 14px}
+#news a{background:#f3f6fd;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none}
+#news a:hover{background:#fff3bd}
+#news span{display:block;color:#354460;font-weight:400;font-size:13px;margin-top:5px}
+@media(max-width:850px){nav{gap:0 7px;flex-wrap:wrap;height:auto;min-height:74px}header button{min-height:46px}}
 </style>
 <body><header><nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17V7h14v10M12 7v10"/><path fill="white" d="M10 3h4v5h-4zM3 16h4v4H3zM10 16h4v4h-4zM17 16h4v4h-4z"/></svg>بلو بانک</div>
-<button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="plan()">برنامه ۴ هفته‌ای</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
+<button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="plan()">برنامه ۴ هفته‌ای</button><button onclick="location.hash='news';document.getElementById('news').focus()">پیوست خبری</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
 <div class="hero"><h1>نقشه راه هوش مصنوعی<svg class="plane" viewBox="0 0 160 110" fill="none" stroke="#1b3457" stroke-width="2.3" stroke-linejoin="round"><path stroke-dasharray="5 6" d="M3 96C55 107 85 59 59 58S59 105 109 52"/><path fill="#6095ff" d="M80 34L149 12 121 66 108 48Z"/><path fill="#e1eeff" d="M108 48L149 12 99 42 95 59Z"/><path d="M95 59L108 48 113 55Z" fill="#285ddc"/></svg></h1>
 <p>از شناخت مدل‌های زبانی تا ساخت اولین پروژه با AI</p>
 <div class="legend"><span><i class="key"></i>موضوع اصلی</span><span><i class="key sub"></i>زیرموضوع</span><span><i class="key lab"></i>تمرین عملی</span><span><i class="key yes"></i>تکمیل‌شده</span></div></div>
-<main><div class="map" id="road"></div></main><footer><span id="save">پیشرفت در این مرورگر ذخیره می‌شود.</span><button onclick="resetAll()">بازنشانی پیشرفت</button></footer>
+<main><div class="map" id="road"></div></main><aside id="news" tabindex="-1" aria-labelledby="news-title">
+<strong>پیوست · ۲۱ منبع</strong>
+<h2 id="news-title">پیگیری اخبار و تحولات هوش مصنوعی</h2>
+<p>برای شروع، هر هفته یک خبر از دیجیاتو یا The Batch انتخاب کنید. آن را با اطلاعیهٔ رسمی شرکت مقایسه کنید و یکی از قابلیت‌های معرفی‌شده را امتحان کنید.</p>
+<details open><summary>رسانه‌های فارسی <small>(۴)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://digiato.com/topic/tech/artificial-intelligence"><bdi>دیجیاتو</bdi> ↗<span>اخبار هوش مصنوعی در ایران و جهان</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.zoomit.ir/"><bdi>زومیت</bdi> ↗<span>خبرهای فناوری و بررسی محصولات</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://peivast.com/"><bdi>پیوست</bdi> ↗<span>فناوری و کسب‌وکار در ایران</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://oossa.com/fa/newsletter/archive"><bdi>Oossa</bdi> ↗<span>آرشیو خبرنامهٔ فارسی هوش مصنوعی</span></a>
+</div></details>
+<details ><summary>اخبار و خبرنامه‌های انگلیسی <small>(۷)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://www.therundown.ai/"><bdi>The Rundown AI</bdi> ↗<span>مرور کوتاه خبرهای روز</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.superhuman.ai/"><bdi>Superhuman AI</bdi> ↗<span>معرفی ابزارها و کاربردهای روزمره</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://tldr.tech/ai"><bdi>TLDR AI</bdi> ↗<span>خلاصهٔ پیشرفت‌های فنی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://techcrunch.com/category/artificial-intelligence/"><bdi>TechCrunch AI</bdi> ↗<span>محصولات و استارتاپ‌ها</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.theverge.com/ai-artificial-intelligence"><bdi>The Verge AI</bdi> ↗<span>تأثیر فناوری‌های جدید بر کاربران</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.deeplearning.ai/the-batch/"><bdi>The Batch</bdi> ↗<span>مرور هفتگی تیم اندرو اِن‌جی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://news.ycombinator.com/"><bdi>Hacker News</bdi> ↗<span>گفت‌وگوهای جامعهٔ توسعه‌دهندگان</span></a>
+</div></details>
+<details ><summary>اطلاعیه‌ها و وبلاگ‌های رسمی <small>(۶)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://openai.com/news/"><bdi>OpenAI News</bdi> ↗<span>مدل‌ها و محصولات OpenAI</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/news"><bdi>Anthropic News</bdi> ↗<span>معرفی نسخه‌ها و قابلیت‌های Claude</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/engineering"><bdi>Anthropic Engineering</bdi> ↗<span>تجربه‌های مهندسی و ساخت ایجنت</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://deepmind.google/blog/"><bdi>Google DeepMind</bdi> ↗<span>پژوهش‌ها و مدل‌های گوگل</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/blog"><bdi>Hugging Face</bdi> ↗<span>مدل‌های باز و ابزارهای یادگیری ماشین</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.blog/ai-and-ml/"><bdi>GitHub Blog</bdi> ↗<span>کدنویسی با هوش مصنوعی و Copilot</span></a>
+</div></details>
+<details ><summary>تحلیل و تجربهٔ متخصصان <small>(۴)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://simonwillison.net/"><bdi>Simon Willison</bdi> ↗<span>آزمایش ابزارها و مدل‌های زبانی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.oneusefulthing.org/"><bdi>Ethan Mollick · One Useful Thing</bdi> ↗<span>تأثیر هوش مصنوعی بر کار و آموزش</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.latent.space/"><bdi>Latent Space</bdi> ↗<span>گفت‌وگو با سازندگان ابزارهای هوش مصنوعی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.bensbites.com/"><bdi>Ben’s Bites</bdi> ↗<span>مرور ابزارهای تازه و روش استفاده از آن‌ها</span></a>
+</div></details>
+</aside><footer><span id="save">پیشرفت در این مرورگر ذخیره می‌شود.</span><button onclick="resetAll()">بازنشانی پیشرفت</button></footer>
 <dialog id="modal"><div class="actions"><strong id="label"></strong><button class="close" aria-label="بستن" onclick="modal.close()">×</button></div><article id="content"></article></dialog>
 <script>
 const fa=n=>n.toLocaleString('fa-IR'),yt='https://www.youtube.com/watch?v=',academy='https://academy.claude.com/courses/claude-code-101'
@@ -117,7 +162,7 @@ function next(){return topics.findIndex((t,i)=>!done.has(i))<0?0:topics.findInde
 function show(title,html){label.textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function link(i){let [t,u,d,c]=resources[i];u=u.startsWith('@')?u.replace('@',academy):u.startsWith('http')?u:yt+u
 return '<div class="item"><a dir="auto" target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a><small>'+(d.includes('فارسی')?'':'انگلیسی • ')+d+'</small><div>'+(c?c.split(',').map(p=>{let ts=p.split(' ')[0],s=ts.split(':').reduce((n,x)=>60*n+Number(x),0);return '<a class="chapter" target="_blank" rel="noreferrer" href="'+u+'&amp;t='+s+'s"><bdi>'+ts+'</bdi> '+p.slice(ts.length)+'</a>'}).join(''):'')+'</div></div>'}
-function topic(i){let [t,d,q,r]=topics[i];show('هفتهٔ '+fa(week(i))+'   /   موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button><h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
+function topic(i){let [t,d,q,r]=topics[i];show('هفتهٔ '+fa(week(i))+'   /   موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(name(i)==='پیگیری خبرها و روندها'?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ پیوست خبری و ۲۱ منبع ↓</a>':'')+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
 function update(){try{localStorage.setItem(key,JSON.stringify([...done]))}catch{save.textContent='پیشرفت فقط تا بستن این صفحه باقی می‌ماند.'}modal.close();render()}
 function toggle(i){done.has(i)?done.delete(i):done.add(i);update();document.getElementById('n'+i).focus({preventScroll:true})}
 function resetAll(){show('بازنشانی','<p>تمام علامت‌های تکمیل از این مرورگر پاک شوند؟</p><button class="primary" onclick="done.clear();update()">پاک کردن پیشرفت</button><button class="jump" onclick="modal.close()">انصراف</button>')}
