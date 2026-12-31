@@ -7,15 +7,57 @@ button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}butt
 header,nav,header button,.brand,.legend,.meter,.actions,.start,footer{display:flex;align-items:center;gap:12px}
 header{background:white;border-bottom:1px solid #dfe3e9}nav{width:min(1140px,94%);margin:auto;height:74px;gap:28px}.brand{font-weight:bold;font-size:17px}.brand svg{background:var(--blue);border-radius:11px;padding:6px;color:white;width:38px;height:38px}header button{height:100%;font-size:14px;gap:7px;padding:0 3px}header button:first-of-type{border-bottom:3px solid var(--blue);color:var(--blue);font-weight:bold}.meter{margin-right:auto;gap:10px;font-size:13px;font-weight:bold}.track{background:#e8ecf3;border-radius:20px;width:114px;height:7px;overflow:hidden}#bar{height:100%;background:#0fa67b}
 svg{vertical-align:middle;flex-shrink:0}.hero{text-align:center;padding:44px 12px 32px;background:white}h1{font-size:clamp(29px,4vw,47px);line-height:1.55;margin:0 auto 6px;position:relative;width:fit-content}h1:after{content:"";position:absolute;bottom:1px;left:1%;width:45%;height:7px;border-top:4px solid #ffc833;border-radius:50%;transform:rotate(-2deg)}.plane{position:absolute;right:108%;top:-19px;width:151px}.hero p{margin:5px 0 18px;color:#516078}.legend{justify-content:center;gap:24px;font-size:13px}.legend span{display:flex;align-items:center;gap:7px}.key{width:15px;height:15px;border:1.6px solid;border-radius:4px;background:var(--gold)}.key.sub{background:white}.key.lab{background:#e4edff}.key.yes{background:#b4f1d7}
-main{border-block:1px solid #d9e0ea;background:radial-gradient(#d6dfea .95px,transparent 1.15px) center top/20px 20px;padding:26px 0 32px}.map{width:min(926px,95%);position:relative;margin:auto}.map:before{content:"";position:absolute;top:15px;bottom:16px;left:calc(50% - 1.5px);width:3px;background:var(--blue)}
+main{border-block:1px solid #d9e0ea;background:radial-gradient(#d6dfea .95px,transparent 1.15px) center top/20px 20px;padding:34px 0 44px}.map{width:min(1110px,94%);position:relative;margin:auto}.map:before{content:"";position:absolute;top:15px;bottom:16px;left:calc(50% - 1.5px);width:3px;background:var(--blue)}
 .start{position:relative;background:var(--line);color:white;margin:auto;justify-content:center;width:fit-content;border-radius:30px;font-size:13px;font-weight:bold;padding:5px 19px;gap:7px}.start:hover{color:#ffdc54}
-section{position:relative;display:grid;grid-template-columns:29% 27% 29%;justify-content:space-between;align-items:center;height:198px}
-.wires{position:absolute;inset:0;width:100%;height:100%;stroke:var(--blue);stroke-width:2.4;stroke-dasharray:6 5;fill:none;direction:ltr}
-.stack{display:grid;gap:16px}.node{position:relative;border:2px solid var(--line);border-radius:9px;min-height:54px;background:white;box-shadow:0 3px var(--line);font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:center;padding:5px 26px;line-height:1.65;transition:transform .15s}.node:hover{transform:translateY(-3px);box-shadow:0 5px var(--line)}.node i{position:absolute;right:11px;width:13px;height:13px;border:1.6px solid #98a7be;border-radius:50%}.lab{background:#e4edff}.core{background:var(--gold);font-size:18px;min-height:70px;gap:10px;padding:8px 10px}.core b{font:700 14px monospace;border-left:1.5px solid #99842a;padding-left:9px}.node.done{background:#b4f1d7}.done i{background:#10785c;border-color:#10785c}.done i:after{content:'✓';color:white;font:11px Arial;display:block}.week{position:relative;background:#f8faff;color:#164acb;border:1.5px solid #7d9de9;font-size:12px;font-weight:bold;border-radius:6px;width:fit-content;margin:auto;padding:2px 14px}.week:first-of-type{margin-top:24px}
+
+/* Each half of a branch has the same height, even when a label wraps. */
+.branch{position:relative;display:grid;grid-template-columns:29% 26% 29%;grid-template-rows:1fr 1fr;justify-content:space-between;margin:32px 0;isolation:isolate}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;direction:ltr;stroke:#668ae5;stroke-width:2.5;fill:none;transition:stroke .16s}
+.wires path{vector-effect:non-scaling-stroke}
+.branch:focus-within .wires,.branch:hover .wires{stroke:var(--blue)}
+.leaf{display:flex;padding:12px 0;position:relative}
+.leaf:nth-of-type(3){grid-column:3;grid-row:1}
+.leaf:nth-of-type(4){grid-column:3;grid-row:2}
+.node{position:relative;width:100%;display:flex;align-items:center;text-align:right;gap:12px;min-height:74px;padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:white;box-shadow:0 3px var(--line);font-size:16px;font-weight:bold;line-height:1.55;transition:background .16s,box-shadow .16s,border-color .16s}
+.node .copy{display:grid;gap:3px;flex:1;min-width:0}
+.node small{font-size:12px;font-weight:400;color:#455b7b}
+.node .arrow,.related .arrow{color:#245ae4;transition:transform .16s}
+.node:is(:hover,:focus-visible){border-color:var(--blue);box-shadow:0 4px var(--blue),0 0 0 5px #245ae414;color:#173fa7}
+.node:is(:hover,:focus-visible) .arrow,.related button:hover .arrow{transform:translateX(-4px)}
+.node:active{box-shadow:0 1px var(--blue)}
+.lab{background:#e4edff}
+.core{grid-column:2;grid-row:1/3;align-self:center;background:var(--gold);font-size:18px;min-height:92px}
+.core small,.core .arrow{color:#493a04}
+.core b{font:700 15px monospace;border-left:1.5px solid #99842a;padding-left:10px}
+.node.done{background:#b4f1d7}
+.done small{color:#135944}
+.week{position:relative;background:#f8faff;color:#164acb;border:1.5px solid #7d9de9;font-size:13px;font-weight:bold;border-radius:6px;width:fit-content;margin:auto;padding:4px 18px}
+.week:first-of-type{margin-top:32px}
+.related{margin:18px 0}
+.related button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:right;border-bottom:1px solid #dfe5ec;min-height:44px;font-weight:bold;padding:7px 4px}
+.related button:hover{background:#f3f6fd}
 footer{justify-content:center;padding:20px;font-size:13px;color:#53617a}
 dialog{border:none;color:inherit;width:min(535px,95vw);padding:0;border-radius:17px;max-height:88dvh;box-shadow:0 16px 70px #16264533}dialog::backdrop{background:#0e1e3c66}article{padding:24px;line-height:2}.actions{justify-content:space-between;position:sticky;top:0;background:white;z-index:2;padding:14px 21px;border-bottom:1px solid #e1e6ef;color:#4a6081;font-size:13px}.close{font:26px Arial;background:#eef2f8;border-radius:50%;width:34px;height:34px}h2{font-size:23px;margin:0 0 6px;line-height:1.6}h3{font-size:16px;margin:20px 0 4px}p{margin:5px 0 13px}.tip{background:#fff7d7;padding:12px 16px;border-radius:9px;font-size:14px}.primary{background:var(--blue);color:white;border-radius:9px;padding:9px 16px;font-weight:bold;width:100%}.primary:hover{background:#133fb3;color:white}.item{padding:13px 0;border-bottom:1px solid #dfe5ec}.item a{overflow-wrap:anywhere;color:#184ebf;text-decoration:none;font-weight:bold;display:block}.item a:hover{text-decoration:underline}small{color:#56698a}.item .chapter{display:inline-block;font-size:12px;background:#edf3ff;margin:3px;border-radius:5px;padding:2px 7px}.filters{display:flex;gap:8px;margin:12px 0}input,select{min-width:0;border:1px solid #b5c3d7;border-radius:8px;padding:8px;background:white}input{flex:1}.jump{display:block;color:#154cb5;text-align:right;padding:6px 0}
 @media(max-width:800px){.plane{display:none}nav{gap:15px}.track{width:65px}.node{font-size:14px}.core{font-size:16px}.node i{right:6px}}
-@media(max-width:680px){nav{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:10px}.brand{font-size:15px}.brand svg{width:31px;height:31px}.meter{order:1}.track{width:53px}header button{order:2;height:46px;font-size:12px;margin:auto}.hero{padding:24px 8px 19px}.hero p{font-size:13px}.legend{gap:11px;font-size:11px}.key{width:12px;height:12px}section{display:grid;grid-template-columns:48% 48%;grid-template-rows:auto auto;height:auto;padding:22px 0 26px;gap:19px 4%}.core{z-index:1;grid-column:1/3;grid-row:1;width:65%;justify-self:center;min-height:54px}.wires{display:none}.stack{position:relative;gap:11px}.stack:before{content:"";position:absolute;left:50%;height:calc(100% + 19px);bottom:0;border-left:2px dashed var(--blue)}.node:not(.core){font-size:12px;padding:4px 16px;min-height:51px}.node i{width:11px;height:11px;right:4px}.stack .node:first-child:before{content:"";position:absolute;bottom:calc(100% + 19px);width:20%;border-top:2px dashed var(--blue)}.stack:last-child .node:first-child:before{left:50%}.stack:first-of-type .node:first-child:before{right:50%}article{padding:17px}footer{flex-wrap:wrap}}
+@media(max-width:680px){nav{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:10px}.brand{font-size:15px}.brand svg{width:31px;height:31px}.meter{order:1}.track{width:53px}header button{order:2;height:46px;font-size:12px;margin:auto}.hero{padding:24px 8px 19px}.hero p{font-size:13px}.legend{gap:11px;font-size:11px}.key{width:12px;height:12px}
+.legend{flex-wrap:wrap}
+.map{width:92%}
+.map:before{left:auto;right:13px}
+.map .week,.map .start{margin-inline:0 auto}
+.branch{display:block;margin:26px 0 36px}
+.wires{display:none}
+.leaf{margin-right:40px;padding:0;margin-top:18px}
+.leaf:before{content:"";position:absolute;top:50%;right:-26px;width:27px;border-top:2px solid var(--blue)}
+.leaf:after{content:"";position:absolute;right:-30px;top:calc(50% - 3px);width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.node{min-height:62px;padding:9px 13px;font-size:14px}
+.core{min-height:76px;font-size:17px}
+article{padding:17px}footer{flex-wrap:wrap}}
+@media(min-width:681px) and (max-width:950px){
+.node{padding:9px;gap:6px;font-size:14px}
+.core b{padding-left:6px;font-size:12px}
+.node small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.node,.node .arrow,.wires,.related .arrow{transition:none}}
 #news{width:min(926px,92%);margin:44px auto;scroll-margin:20px}
 #news strong,#news a{color:var(--blue)}
 #news h2{margin:6px 0;font-size:clamp(20px,4vw,27px)}
@@ -32,7 +74,7 @@ dialog{border:none;color:inherit;width:min(535px,95vw);padding:0;border-radius:1
 <body><header><nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17V7h14v10M12 7v10"/><path fill="white" d="M10 3h4v5h-4zM3 16h4v4H3zM10 16h4v4h-4zM17 16h4v4h-4z"/></svg>بلو بانک</div>
 <button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="plan()">برنامه ۴ هفته‌ای</button><button onclick="location.hash='news';document.getElementById('news').focus()">پیوست خبری</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
 <div class="hero"><h1>نقشه راه هوش مصنوعی<svg class="plane" viewBox="0 0 160 110" fill="none" stroke="#1b3457" stroke-width="2.3" stroke-linejoin="round"><path stroke-dasharray="5 6" d="M3 96C55 107 85 59 59 58S59 105 109 52"/><path fill="#6095ff" d="M80 34L149 12 121 66 108 48Z"/><path fill="#e1eeff" d="M108 48L149 12 99 42 95 59Z"/><path d="M95 59L108 48 113 55Z" fill="#285ddc"/></svg></h1>
-<p>از شناخت مدل‌های زبانی تا ساخت اولین پروژه با AI</p>
+<p>از کادر زرد شروع کنید. روی هر کادر بزنید تا توضیح، تمرین و منابعش را ببینید.</p>
 <div class="legend"><span><i class="key"></i>موضوع اصلی</span><span><i class="key sub"></i>زیرموضوع</span><span><i class="key lab"></i>تمرین عملی</span><span><i class="key yes"></i>تکمیل‌شده</span></div></div>
 <main><div class="map" id="road"></div></main><aside id="news" tabindex="-1" aria-labelledby="news-title">
 <strong>پیوست · ۲۱ منبع</strong>
@@ -150,19 +192,42 @@ Matt Pocock|مت پوکاک، سازندهٔ Total TypeScript، از سؤال‌
 const name=i=>topics[i][0].replace(/^\*/,''),weeks=[0,10,20,25],week=i=>weeks.filter(x=>x<=i).length,topIds=[6,28,21,26,32,3,1,29,35,37]
 let done=new Set(),key='bluAIroad.v1'
 try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
-function node(i){return '<button id="n'+i+'" class="node '+(i%5===0?'core':topics[i][0][0]==='*'?'lab':'')+(done.has(i)?' done':'')+'" onclick="topic('+i+')">'+(i%5?'<i></i>':'<b>'+ (done.has(i)?'✓':String(i/5+1).padStart(2,'0'))+'</b>')+'<span dir="auto">'+name(i)+'</span></button>'}
+const arrow='<svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg>'
+function node(i){
+  const core=i%5===0, lab=topics[i][0].startsWith('*')
+  const count=topics[i][3].trim().split(/\s+/).length
+  const hint=core?'۴ زیرموضوع':(lab?'تمرین':'درس')+' · '+fa(count)+' منبع'
+  const state=done.has(i)?'✓ تکمیل شد · ':''
+  const button=`<button id="n${i}" class="node ${core?'core':lab?'lab':''}${done.has(i)?' done':''}" aria-haspopup="dialog" aria-controls="modal" onclick="topic(${i})">
+    ${core?'<b>'+fa(i/5+1)+'</b>':''}
+    <span class="copy"><span dir="auto">${name(i)}</span><small>${state}${hint}</small></span>${arrow}
+  </button>`
+  return core?button:'<div class="leaf">'+button+'</div>'
+}
+function relatedTopics(i){
+  const parent=i-i%5
+  const ids=i===parent?[1,2,3,4].map(n=>parent+n):[parent]
+  return '<div class="related"><h3>'+(i===parent?'زیرموضوع‌ها':'موضوع اصلی')+'</h3>'+
+    ids.map(j=>`<button onclick="topic(${j})"><bdi>${done.has(j)?'✓ ':''}${name(j)}</bdi>${arrow}</button>`).join('')+'</div>'
+}
 function render(){
 let out='<button class="start" onclick="topic(next())">'+(done.size===30?'مرور مسیر':done.size?'ادامهٔ مسیر':'شروع مسیر')+' ↓</button>'
 for(let i=0;i<30;i+=5){
 if(weeks.includes(i))out+='<div class="week" id="w'+week(i)+'">هفتهٔ '+['اول','دوم','سوم','چهارم'][week(i)-1]+'</div>'
-out+='<section><svg class="wires" viewBox="0 0 1000 198" preserveAspectRatio="none"><path d="M288 64 C332 64 316 99 366 99 M288 134 C332 134 316 99 366 99 M712 64 C668 64 684 99 634 99 M712 134 C668 134 684 99 634 99"/></svg><div class="stack">'+node(i+1)+node(i+2)+'</div>'+node(i)+'<div class="stack">'+node(i+3)+node(i+4)+'</div></section>'}
+out+=`<section class="branch" aria-labelledby="n${i}">
+  <svg class="wires" aria-hidden="true" viewBox="0 0 1000 200" preserveAspectRatio="none">
+    <path d="M288 50 H310 Q330 50 330 70 V130 Q330 150 310 150 H288 M330 100 H372
+             M712 50 H690 Q670 50 670 70 V130 Q670 150 690 150 H712 M670 100 H628"/>
+  </svg>
+  ${node(i)}${node(i+1)}${node(i+2)}${node(i+3)}${node(i+4)}
+</section>`}
 road.innerHTML=out+'<button class="start" onclick="topic(29)">یادگیری مستمر ↗</button>'
 counter.textContent=fa(done.size)+' از ۳۰';pct.textContent=bar.style.width=Math.round(done.size/30*100)+'%';pct.textContent=fa(Math.round(done.size/30*100))+'٪'}
 function next(){return topics.findIndex((t,i)=>!done.has(i))<0?0:topics.findIndex((t,i)=>!done.has(i))}
-function show(title,html){label.textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function show(title,html){label.textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();else modal.querySelector(".close").focus();modal.scrollTop=0}
 function link(i){let [t,u,d,c]=resources[i];u=u.startsWith('@')?u.replace('@',academy):u.startsWith('http')?u:yt+u
 return '<div class="item"><a dir="auto" target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a><small>'+(d.includes('فارسی')?'':'انگلیسی • ')+d+'</small><div>'+(c?c.split(',').map(p=>{let ts=p.split(' ')[0],s=ts.split(':').reduce((n,x)=>60*n+Number(x),0);return '<a class="chapter" target="_blank" rel="noreferrer" href="'+u+'&amp;t='+s+'s"><bdi>'+ts+'</bdi> '+p.slice(ts.length)+'</a>'}).join(''):'')+'</div></div>'}
-function topic(i){let [t,d,q,r]=topics[i];show('هفتهٔ '+fa(week(i))+'   /   موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(name(i)==='پیگیری خبرها و روندها'?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ پیوست خبری و ۲۱ منبع ↓</a>':'')+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
+function topic(i){let [t,d,q,r]=topics[i];show('هفتهٔ '+fa(week(i))+'   /   موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(name(i)==='پیگیری خبرها و روندها'?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ پیوست خبری و ۲۱ منبع ↓</a>':'')+relatedTopics(i)+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
 function update(){try{localStorage.setItem(key,JSON.stringify([...done]))}catch{save.textContent='پیشرفت فقط تا بستن این صفحه باقی می‌ماند.'}modal.close();render()}
 function toggle(i){done.has(i)?done.delete(i):done.add(i);update();document.getElementById('n'+i).focus({preventScroll:true})}
 function resetAll(){show('بازنشانی','<p>تمام علامت‌های تکمیل از این مرورگر پاک شوند؟</p><button class="primary" onclick="done.clear();update()">پاک کردن پیشرفت</button><button class="jump" onclick="modal.close()">انصراف</button>')}
