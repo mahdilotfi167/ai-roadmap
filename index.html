@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>نقشه راه هوش مصنوعی | بلو بانک</title>
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>نقشه راه هوش مصنوعی</title>
 <style>
 @font-face{font-family:Vazirmatn;font-weight:400;font-style:normal;font-display:swap;src:url("./fonts/Vazirmatn-Regular.woff2") format("woff2")}
 @font-face{font-family:Vazirmatn;font-weight:700;font-style:normal;font-display:swap;src:url("./fonts/Vazirmatn-Bold.woff2") format("woff2")}
@@ -31,8 +31,6 @@ main{border-block:1px solid #d9e0ea;background:radial-gradient(#d6dfea .95px,tra
 .core b{font:700 15px monospace;border-left:1.5px solid #99842a;padding-left:10px}
 .node.done{background:#b4f1d7}
 .done small{color:#135944}
-.week{position:relative;background:#f8faff;color:#164acb;border:1.5px solid #7d9de9;font-size:13px;font-weight:bold;border-radius:6px;width:fit-content;margin:auto;padding:4px 18px}
-.week:first-of-type{margin-top:32px}
 .related{margin:18px 0}
 .related button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:right;border-bottom:1px solid #dfe5ec;min-height:44px;font-weight:bold;padding:7px 4px}
 .related button:hover{background:#f3f6fd}
@@ -43,7 +41,7 @@ dialog{border:none;color:inherit;width:min(535px,95vw);padding:0;border-radius:1
 .legend{flex-wrap:wrap}
 .map{width:92%}
 .map:before{left:auto;right:13px}
-.map .week,.map .start{margin-inline:0 auto}
+.map .start{margin-inline:0 auto}
 .branch{display:block;margin:26px 0 36px}
 .wires{display:none}
 .leaf{margin-right:40px;padding:0;margin-top:18px}
@@ -71,15 +69,15 @@ article{padding:17px}footer{flex-wrap:wrap}}
 #news span{display:block;color:#354460;font-weight:400;font-size:13px;margin-top:5px}
 @media(max-width:850px){nav{gap:0 7px;flex-wrap:wrap;height:auto;min-height:74px}header button{min-height:46px}}
 </style>
-<body><header><nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17V7h14v10M12 7v10"/><path fill="white" d="M10 3h4v5h-4zM3 16h4v4H3zM10 16h4v4h-4zM17 16h4v4h-4z"/></svg>بلو بانک</div>
-<button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="plan()">برنامه ۴ هفته‌ای</button><button onclick="location.hash='news';document.getElementById('news').focus()">پیوست خبری</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
+<body><header><nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17V7h14v10M12 7v10"/><path fill="white" d="M10 3h4v5h-4zM3 16h4v4H3zM10 16h4v4h-4zM17 16h4v4h-4z"/></svg>هوش مصنوعی</div>
+<button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="location.hash='news';document.getElementById('news').focus()">پیوست خبری</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
 <div class="hero"><h1>نقشه راه هوش مصنوعی<svg class="plane" viewBox="0 0 160 110" fill="none" stroke="#1b3457" stroke-width="2.3" stroke-linejoin="round"><path stroke-dasharray="5 6" d="M3 96C55 107 85 59 59 58S59 105 109 52"/><path fill="#6095ff" d="M80 34L149 12 121 66 108 48Z"/><path fill="#e1eeff" d="M108 48L149 12 99 42 95 59Z"/><path d="M95 59L108 48 113 55Z" fill="#285ddc"/></svg></h1>
 <p>از کادر زرد شروع کنید. روی هر کادر بزنید تا توضیح، تمرین و منابعش را ببینید.</p>
 <div class="legend"><span><i class="key"></i>موضوع اصلی</span><span><i class="key sub"></i>زیرموضوع</span><span><i class="key lab"></i>تمرین عملی</span><span><i class="key yes"></i>تکمیل‌شده</span></div></div>
 <main><div class="map" id="road"></div></main><aside id="news" tabindex="-1" aria-labelledby="news-title">
 <strong>پیوست · ۲۱ منبع</strong>
 <h2 id="news-title">پیگیری اخبار و تحولات هوش مصنوعی</h2>
-<p>برای شروع، هر هفته یک خبر از دیجیاتو یا The Batch انتخاب کنید. آن را با اطلاعیهٔ رسمی شرکت مقایسه کنید و یکی از قابلیت‌های معرفی‌شده را امتحان کنید.</p>
+<p>برای شروع، یک خبر از دیجیاتو یا The Batch انتخاب کنید. آن را با اطلاعیهٔ رسمی شرکت مقایسه کنید و یکی از قابلیت‌های معرفی‌شده را امتحان کنید.</p>
 <details open><summary>رسانه‌های فارسی <small>(۴)</small></summary><div>
 <a target="_blank" rel="noopener noreferrer" href="https://digiato.com/topic/tech/artificial-intelligence"><bdi>دیجیاتو</bdi> ↗<span>اخبار هوش مصنوعی در ایران و جهان</span></a>
 <a target="_blank" rel="noopener noreferrer" href="https://www.zoomit.ir/"><bdi>زومیت</bdi> ↗<span>خبرهای فناوری و بررسی محصولات</span></a>
@@ -92,7 +90,7 @@ article{padding:17px}footer{flex-wrap:wrap}}
 <a target="_blank" rel="noopener noreferrer" href="https://tldr.tech/ai"><bdi>TLDR AI</bdi> ↗<span>خلاصهٔ پیشرفت‌های فنی</span></a>
 <a target="_blank" rel="noopener noreferrer" href="https://techcrunch.com/category/artificial-intelligence/"><bdi>TechCrunch AI</bdi> ↗<span>محصولات و استارتاپ‌ها</span></a>
 <a target="_blank" rel="noopener noreferrer" href="https://www.theverge.com/ai-artificial-intelligence"><bdi>The Verge AI</bdi> ↗<span>تأثیر فناوری‌های جدید بر کاربران</span></a>
-<a target="_blank" rel="noopener noreferrer" href="https://www.deeplearning.ai/the-batch/"><bdi>The Batch</bdi> ↗<span>مرور هفتگی تیم اندرو اِن‌جی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.deeplearning.ai/the-batch/"><bdi>The Batch</bdi> ↗<span>مرور اخبار توسط تیم اندرو اِن‌جی</span></a>
 <a target="_blank" rel="noopener noreferrer" href="https://news.ycombinator.com/"><bdi>Hacker News</bdi> ↗<span>گفت‌وگوهای جامعهٔ توسعه‌دهندگان</span></a>
 </div></details>
 <details ><summary>اطلاعیه‌ها و وبلاگ‌های رسمی <small>(۶)</small></summary><div>
@@ -168,11 +166,11 @@ const topics=`
 بازیابی اطلاعات (RAG)|سامانه ابتدا بخش‌های مرتبط از اسناد را پیدا می‌کند و سپس آن‌ها را در اختیار مدل می‌گذارد تا بر اساسشان پاسخ دهد.|از میان سه خبر، پاراگراف مرتبط با یک سؤال را انتخاب کنید. اگر پاسخی نیست، مدل چه باید بگوید؟|9 28
 پرامپت‌نویسی|درخواست روشن شامل کار مورد نظر، مخاطب، منبع و قالب تحویل است. نمونهٔ خروجی مطلوب هم به مدل کمک می‌کند.|بنویسید «از این متن سه ادعا استخراج کن. کنار هر ادعا یک شاهد از متن بیاور و هر ابهام را مشخص کن.»|14 15 17
 *راستی‌آزمایی پاسخ|مدل ممکن است حتی برای یک ادعای اشتباه، منبعی ظاهراً معتبر بسازد.|شاهد هر سه ادعا را در متن اصلی پیدا کنید. موارد بدون شاهد را کنار بگذارید و خلاصه را اصلاح کنید.|28 30
-ایجنت‌ها و ابزارها|برای گزارش هفتگی، ایجنت مراحل را پیش می‌برد، ابزار اطلاعات را می‌گیرد، مدل متن می‌سازد و یک Skill می‌تواند قالب گزارش را تعیین کند.|روی کاغذ مشخص کنید داده از کجا می‌آید، چه کسی آن را می‌خواند و چه کسی انتشار را تأیید می‌کند.|6 7 8 13
+ایجنت‌ها و ابزارها|برای گزارش پیشرفت، ایجنت مراحل را پیش می‌برد، ابزار اطلاعات را می‌گیرد، مدل متن می‌سازد و یک Skill می‌تواند قالب گزارش را تعیین کند.|روی کاغذ مشخص کنید داده از کجا می‌آید، چه کسی آن را می‌خواند و چه کسی انتشار را تأیید می‌کند.|6 7 8 13
 Agent و Subagent|ایجنت برای رسیدن به هدف بین تصمیم‌گیری، اجرای ابزار و بررسی نتیجه رفت‌وبرگشت می‌کند. یک ایجنت کمکی می‌تواند بخش مشخصی را مستقل بررسی کند.|برای بازبینی گزارش، کنترل اعداد و ویرایش متن را به دو نقش جدا بسپارید.|8 31 38
 Tool Calling و MCP|فراخوانی ابزار یعنی مدل درخواست اجرای یک عملیات را می‌دهد. MCP روشی استاندارد برای معرفی و اتصال ابزارها و منابع داده به برنامه‌های AI است.|در مثال Jira، اتصال را از عملیات «خواندن تسک‌ها» تفکیک کنید. چه مجوزی لازم است؟|11 13 37 36
 Skills و Hooks|Skill دستورالعمل قابل استفادهٔ مجدد برای یک کار است. Hook عملیات مشخصی را با وقوع یک رویداد، مثلاً پس از تغییر یک فایل، اجرا می‌کند.|قالب گزارش را در Skill بنویسید. یک بررسی خودکار برای خالی نبودن بخش‌ها پیشنهاد بدهید.|10 12 26
-*گزارش هفتگی پروژه|با سه تسک ساختگی شامل عنوان، وضعیت و موعد شروع کنید. فعلاً اتصال به سامانهٔ داخلی لازم نیست.|از مدل بخواهید کارهای تمام‌شده، تأخیرها و تصمیم‌های لازم را جدا کند. اعداد را با تسک‌ها تطبیق دهید.|13 26 37
+*گزارش پیشرفت پروژه|با سه تسک ساختگی شامل عنوان، وضعیت و موعد شروع کنید. فعلاً اتصال به سامانهٔ داخلی لازم نیست.|از مدل بخواهید کارهای تمام‌شده، تأخیرها و تصمیم‌های لازم را جدا کند. اعداد را با تسک‌ها تطبیق دهید.|13 26 37
 کدنویسی با Claude Code|در Vibe Coding ایده را به زبان طبیعی هدایت می‌کنید. در Agentic Engineering هدف، محدودهٔ تغییر، تست و بازبینی را هم به‌صراحت تعریف می‌کنید.|با یک پروژهٔ محلی آزمایشی شروع کنید. قبل از هر تغییری از Claude بخواهید ساختار آن را توضیح دهد.|16 6 20 30
 اولین درخواست|ابتدا بگویید چه می‌خواهید و از ابزار بخواهید پیش از کدنویسی دربارهٔ ابهام‌ها سؤال کند.|یک صفحهٔ نمایش پیشرفت پروژه تعریف کنید. درصد پیشرفت دقیقاً چگونه محاسبه می‌شود؟|17 16
 بررسی و برنامه‌ریزی|ابتدا فایل‌های مرتبط را پیدا کنید. سپس طرح را مرور کنید، تغییر کوچکی بدهید و بعد از بررسی، آن را در Git ثبت کنید.|برای نمایش پیشرفت، سه گام مجزا برای ورودی، محاسبه و نمایش تعریف کنید.|18 25 24
@@ -183,13 +181,13 @@ Andrej Karpathy|برای استفادهٔ عمومی، دموی کارپاتی �
 Matt Pocock|مت پوکاک، سازندهٔ Total TypeScript، از سؤال‌های اولیه تا تعریف تسک و بازبینی کد را نشان می‌دهد.|در دموهای او یک تصمیم قبل از تولید کد و یک اصلاح پس از دیدن نمونه پیدا کنید.|26 27 22 23 24 25
 سازندگان Bun، Django و Pi|کار مشترک بوریس چرنی و جرد سامنر، ابزار شخصی سایمون ویلیسون و نگهداری Pi توسط ماریو زشنر را مقایسه کنید.|از هر نفر یک مثال دربارهٔ بررسی کیفیت خروجی یادداشت کنید.|21 32 33 34
 تیم‌های VS Code و Figma|ببینید تیم‌های توسعه و طراحی چطور از ایجنت‌ها و اتصال ابزارها در یک محیط مشترک استفاده می‌کنند.|در یک نمونه مشخص کنید انتقال کار از طراحی به کد کجا نیاز به بازبینی انسانی دارد.|35 36 37 38
-پروژهٔ پایانی|یک کار تکراری انتخاب کنید. می‌توانید داشبورد Excel یا CSV، ابزار مدیریت تسک، وب‌سایت شخصی، نمودار داده یا نمونهٔ یک محصول بسازید.|در محیط جدا و با دادهٔ ساختگی کار کنید. برای استفاده از داده یا کد داخلی بلو بانک، سیاست‌های شرکت را رعایت کنید.|27 32 25
+پروژهٔ پایانی|یک کار تکراری انتخاب کنید. می‌توانید داشبورد Excel یا CSV، ابزار مدیریت تسک، وب‌سایت شخصی، نمودار داده یا نمونهٔ یک محصول بسازید.|در محیط جدا و با دادهٔ ساختگی کار کنید. پیش از استفاده از داده یا کد خصوصی، مجوز لازم را بگیرید.|27 32 25
 *تعریف مسئله|مخاطب، مسئله و معیار موفقیت را در یک پاراگراف مشخص کنید.|پرامپت پیشنهادی برای کپی‌کردن «می‌خواهم یک داشبورد مدیریت پروژه بسازم. تجربهٔ برنامه‌نویسی محدودی دارم. ابتدا دربارهٔ نیازم از من سؤال بپرس. سپس یک برنامهٔ اجرایی ساده پیشنهاد بده. بعد از تأیید من مرحله‌به‌مرحله کد بزن و در هر مرحله توضیح بده چه کاری انجام دادی، چرا و چطور می‌توانم نتیجه را تست کنم. از داده‌های ساختگی استفاده کن.»|26 25
 *ساخت نمونهٔ اولیه|با کوچک‌ترین قابلیت قابل نمایش شروع کنید. برای داشبورد، یک جدول و یک درصد پیشرفت کافی است.|دو نسخه بسازید و از یک همکار بخواهید بدون راهنمایی تشخیص دهد کدام پروژه عقب است.|27 22 16
 *آزمون و ارائه|یک اجرای عادی و یک حالت خطا نمایش دهید. قبل از ارائه، تغییرات کد و محدودیت‌های ابزار را مرور کنید.|در سه دقیقه مسئله، دموی ابزار، نتیجهٔ تست و یک محدودیت را توضیح دهید.|19 22 35
-پیگیری خبرها و روندها|هر هفته یک خبر و یک نمونهٔ عملی بررسی کنید. Oossa برای مرور فارسی و کانال‌های پوکاک و کارپاتی برای یادگیری‌اند. برای تحلیل مدیریتی نیز می‌توانید گزارش‌های McKinsey و Gartner را دنبال کنید.|خبر را با اعلامیهٔ اصلی مقایسه کنید. چه قابلیت تازه‌ای معرفی شده و چه چیزی را می‌توانید خودتان بیازمایید؟|39 40 41 4
+پیگیری خبرها و روندها|یک خبر و یک نمونهٔ عملی بررسی کنید. Oossa برای مرور فارسی و کانال‌های پوکاک و کارپاتی برای یادگیری‌اند. برای تحلیل مدیریتی نیز می‌توانید گزارش‌های McKinsey و Gartner را دنبال کنید.|خبر را با اعلامیهٔ اصلی مقایسه کنید. چه قابلیت تازه‌ای معرفی شده و چه چیزی را می‌توانید خودتان بیازمایید؟|39 40 41 4
 `.trim().split('\n').map(s=>s.split('|'))
-const name=i=>topics[i][0].replace(/^\*/,''),weeks=[0,10,20,25],week=i=>weeks.filter(x=>x<=i).length,topIds=[6,28,21,26,32,3,1,29,35,37]
+const name=i=>topics[i][0].replace(/^\*/,''),topIds=[6,28,21,26,32,3,1,29,35,37]
 let done=new Set(),key='bluAIroad.v1'
 try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 const arrow='<svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg>'
@@ -213,7 +211,6 @@ function relatedTopics(i){
 function render(){
 let out='<button class="start" onclick="topic(next())">'+(done.size===30?'مرور مسیر':done.size?'ادامهٔ مسیر':'شروع مسیر')+' ↓</button>'
 for(let i=0;i<30;i+=5){
-if(weeks.includes(i))out+='<div class="week" id="w'+week(i)+'">هفتهٔ '+['اول','دوم','سوم','چهارم'][week(i)-1]+'</div>'
 out+=`<section class="branch" aria-labelledby="n${i}">
   <svg class="wires" aria-hidden="true" viewBox="0 0 1000 200" preserveAspectRatio="none">
     <path d="M288 50 H310 Q330 50 330 70 V130 Q330 150 310 150 H288 M330 100 H372
@@ -227,12 +224,11 @@ function next(){return topics.findIndex((t,i)=>!done.has(i))<0?0:topics.findInde
 function show(title,html){label.textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();else modal.querySelector(".close").focus();modal.scrollTop=0}
 function link(i){let [t,u,d,c]=resources[i];u=u.startsWith('@')?u.replace('@',academy):u.startsWith('http')?u:yt+u
 return '<div class="item"><a dir="auto" target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a><small>'+(d.includes('فارسی')?'':'انگلیسی • ')+d+'</small><div>'+(c?c.split(',').map(p=>{let ts=p.split(' ')[0],s=ts.split(':').reduce((n,x)=>60*n+Number(x),0);return '<a class="chapter" target="_blank" rel="noreferrer" href="'+u+'&amp;t='+s+'s"><bdi>'+ts+'</bdi> '+p.slice(ts.length)+'</a>'}).join(''):'')+'</div></div>'}
-function topic(i){let [t,d,q,r]=topics[i];show('هفتهٔ '+fa(week(i))+'   /   موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(name(i)==='پیگیری خبرها و روندها'?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ پیوست خبری و ۲۱ منبع ↓</a>':'')+relatedTopics(i)+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
+function topic(i){let [t,d,q,r]=topics[i];show('موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(name(i)==='پیگیری خبرها و روندها'?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ پیوست خبری و ۲۱ منبع ↓</a>':'')+relatedTopics(i)+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
 function update(){try{localStorage.setItem(key,JSON.stringify([...done]))}catch{save.textContent='پیشرفت فقط تا بستن این صفحه باقی می‌ماند.'}modal.close();render()}
 function toggle(i){done.has(i)?done.delete(i):done.add(i);update();document.getElementById('n'+i).focus({preventScroll:true})}
 function resetAll(){show('بازنشانی','<p>تمام علامت‌های تکمیل از این مرورگر پاک شوند؟</p><button class="primary" onclick="done.clear();update()">پاک کردن پیشرفت</button><button class="jump" onclick="modal.close()">انصراف</button>')}
-function library(){show('کتابخانهٔ منابع','<h2>منابع یادگیری</h2><div class="filters"><input aria-label="جست‌وجو" id="query" placeholder="جست‌وجوی عنوان یا نام…" oninput="filterList()"><select aria-label="گروه" id="group" onchange="filterList()">'+['همه','۱۰ انتخاب برتر','فارسی','CIO','Executive Leader','اجرای زنده','دوره','کانال'].map(s=>'<option>'+s+'</option>').join('')+'</select></div><small>پیوندها و زمان‌ها از فهرست قبلی منتقل شده‌اند و دوباره بررسی نشده‌اند.</small><h3 id="count"></h3><div id="results"></div>');filterList()}
-function filterList(){let g=group.selectedIndex,ids=({1:topIds,3:[6,21,26,32,34,35,37,19,24,36],4:[0,1,3,28,29,32,38,27,39]})[g]||resources.map((r,i)=>i);ids=ids.filter(i=>resources[i].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())&&(![2,5,6,7].includes(g)||resources[i][2].includes(group.value)));count.textContent=ids.length?fa(ids.length)+' منبع':'نتیجه‌ای پیدا نشد';results.innerHTML=ids.map(link).join('')}
-function plan(){show('برنامهٔ ۴ هفته‌ای','<h2>از یادگیری تا ارائهٔ پروژه</h2><p>زمان پیشنهادی را بین یادگیری مفاهیم (۳۰٪)، تمرین عملی (۴۰٪) و دنبال کردن تحولات (۳۰٪) تقسیم کنید.</p>'+['مبانی و کار با مدل‌ها','ایجنت‌ها و Claude Code','روش کار متخصصان','پروژه و ارائه'].map((t,j)=>'<div class="item"><button class="jump" onclick="modal.close();document.getElementById(\'w'+(j+1)+'\').scrollIntoView()">هفتهٔ '+fa(j+1)+' • '+t+' ←</button>'+['دو درس اندرو ان‌جی، ویدئوی 3Blue1Brown و آموزش یک مدل تصویری','درس‌های Claude Code، زمینه و ایجنت‌ها، MCP و Skills و مرور مقالهٔ فارسی','اجرای بوریس و جرد، ابزار سایمون، پنج مهارت مت و دموی کارپاتی','تعریف نیاز، ساخت نمونه، بازبینی و تست کد، ارائهٔ نهایی'][j]+'</div>').join('')+'<p class="tip">برای CIO روی ساخت پروژه و کنترل کیفیت تمرکز کنید. برای مدیر اجرایی، شناخت قابلیت‌ها و تبدیل یک مسئله به نمونهٔ عملی را در اولویت بگذارید. در بخش منابع می‌توانید فهرست هر نقش را ببینید.</p>')}
+function library(){show('کتابخانهٔ منابع','<h2>منابع یادگیری</h2><div class="filters"><input aria-label="جست‌وجو" id="query" placeholder="جست‌وجوی عنوان یا نام…" oninput="filterList()"><select aria-label="گروه" id="group" onchange="filterList()">'+['همه','۱۰ انتخاب برتر','فارسی','اجرای زنده','دوره','کانال'].map(s=>'<option>'+s+'</option>').join('')+'</select></div><small>پیوندها و زمان‌ها از فهرست قبلی منتقل شده‌اند و دوباره بررسی نشده‌اند.</small><h3 id="count"></h3><div id="results"></div>');filterList()}
+function filterList(){let g=group.selectedIndex,ids=g===1?topIds:resources.map((r,i)=>i);ids=ids.filter(i=>resources[i].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())&&(g<2||resources[i][2].includes(group.value)));count.textContent=ids.length?fa(ids.length)+' منبع':'نتیجه‌ای پیدا نشد';results.innerHTML=ids.map(link).join('')}
 modal.onclick=e=>{if(e.target===modal)modal.close()};render()
 </script></body></html>
