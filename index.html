@@ -19,6 +19,15 @@ main{border-block:1px solid #d9e0ea;background:radial-gradient(#d6dfea .95px,tra
 .leaf:nth-of-type(3){grid-column:3;grid-row:1}
 .leaf:nth-of-type(3):last-child{grid-row:1/3;align-self:center}
 .leaf:nth-of-type(4){grid-column:3;grid-row:2}
+@media(min-width:681px){
+  .branch.five{grid-template-rows:repeat(6,1fr)}
+  .five .core{grid-row:1/7}
+  .five .leaf:nth-of-type(1){grid-area:1/1/4/2;align-self:center}
+  .five .leaf:nth-of-type(2){grid-area:4/1/7/2;align-self:center}
+  .five .leaf:nth-of-type(3){grid-area:1/3/3/4}
+  .five .leaf:nth-of-type(4){grid-area:3/3/5/4}
+  .five .leaf:nth-of-type(5){grid-area:5/3/7/4}
+}
 .node{position:relative;width:100%;display:flex;align-items:center;text-align:right;gap:12px;min-height:74px;padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:white;box-shadow:0 3px var(--line);font-size:16px;font-weight:bold;line-height:1.55;transition:background .16s,box-shadow .16s,border-color .16s}
 .node .copy{display:grid;gap:3px;flex:1;min-width:0}
 .node small{font-size:12px;font-weight:400;color:#455b7b}
@@ -162,6 +171,10 @@ Artificial Analysis · LLM Leaderboard|https://artificialanalysis.ai/leaderboard
 IBM · What Are LLM Benchmarks?|https://www.ibm.com/think/topics/llm-benchmarks|مقاله • آشنایی با معیارهای سنجش دانش، استدلال و کدنویسی
 OpenAI · Evaluation Best Practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices/|راهنما • انتخاب نمونه‌های واقعی، تعریف معیار موفقیت و ارزیابی پاسخ‌ها
 Anthropic · Demystifying Evals for AI Agents|https://www.anthropic.com/research/demystifying-evals-for-ai-agents|مقالهٔ تکمیلی • ارزیابی عملکرد ایجنت در کارهای چندمرحله‌ای
+George Hotz · How I Actually Use Agentic Coding|erBX3gTZqJI|اجرای زندهٔ ضبط‌شده • برنامه‌نویسی با ایجنت‌ها • پیشرفته
+NetworkChuck × Matt Pocock · How to Actually Code with AI|mU8WKII1gpk|گفت‌وگو و دموی عملی • از تعریف مسئله تا بازبینی کد|00:00 یادگیری برنامه‌نویسی,05:03 مشکلات Vibe Coding,12:35 دموی Grill with Docs,25:18 مشخصات پروژه و زمینه,34:35 ایجنت‌های کمکی و بازبینی کد,44:52 تست و اعتماد به خروجی,1:01:01 بهبود معماری,1:08:15 مهارت‌های ضروری
+Kun Chen · L8 Principal’s Agentic Engineering Workflow|iQyg-KypKAA|دموی فنی • محیط کار و مدیریت چند ایجنت|02:10 ترمینال,05:09 tmux,09:21 Agent Harnesses,11:24 حافظهٔ سراسری,14:50 حافظهٔ پروژه,16:12 استفاده از Skills,18:40 محدودیت‌های Skills,20:27 ورودی صوتی,24:25 برنامه‌ریزی تعاملی,28:29 اعتبارسنجی کد,33:12 کارهای طولانی,36:20 ایجنت‌های موازی و Worktree,40:23 First Mate,44:26 هدایت ایجنت‌ها
+Nick Saraev · How to Use AI Like The Top 1%|He-NyJjzWM0|ویدئو • تعامل روزمره با هوش مصنوعی • برای ضبط مکالمه رضایت افراد را بگیرید.|00:19 ورودی صوتی,00:52 جریان صوتی مداوم,02:16 نمایش مسئله,03:18 پرسش‌های مدل از کاربر,03:59 درخواست نقد,04:51 واگذاری مستقیم کار
 `.trim().split('\n').map(s=>s.split('|'))
 // Keep the original topic IDs so saved progress survives curriculum changes.
 const topics=Object.fromEntries(`
@@ -169,7 +182,7 @@ const topics=Object.fromEntries(`
 1|یادگیری ماشین و عمیق|در یادگیری ماشین، مدل از مثال‌ها الگو می‌گیرد. یادگیری عمیق از شبکه‌های عصبی چندلایه برای یادگیری همین الگوها استفاده می‌کند.|4 0
 2|هوش مصنوعی مولد|مدل مولد با تکیه بر الگوهای یادگرفته‌شده و ورودی فعلی، متن، تصویر یا کد می‌سازد. یک پاسخ روان ممکن است اشتباه باشد.|1 2
 3|مدل زبانی بزرگ (LLM)|مدل زبانی در هر گام میان توکن‌های احتمالی بعدی انتخاب می‌کند. این فرایند بارها تکرار می‌شود تا پاسخ کامل شود.|3 1
-5|کار با مدل‌های زبانی|برای یک خروجی قابل بررسی، هدف، اطلاعات لازم، محدودیت‌ها و شکل پاسخ را مشخص کنید.|27 14
+5|کار با مدل‌های زبانی|برای یک خروجی قابل بررسی، هدف، اطلاعات لازم، محدودیت‌ها و شکل پاسخ را مشخص کنید.|27 14 52
 30|مقایسه، ارزیابی و انتخاب مدل‌ها|بنچمارک‌ها عملکرد مدل‌ها را روی مجموعه‌ای مشترک از مسائل مقایسه می‌کنند. برای انتخاب مدل، هزینه و سرعت پاسخ هم مهم‌اند. ارزیابی روی نمونه‌های واقعی نشان می‌دهد مدل چقدر به نیاز شما می‌خورد. مثلاً برای خلاصه‌سازی گزارش فارسی، حفظ اعداد و نام‌ها می‌تواند یکی از معیارهای موفقیت باشد.|45 46 44 47
 6|توکن و پنجرهٔ زمینه|توکن واحد پردازش متن است و می‌تواند بخشی از یک کلمه باشد. پنجرهٔ زمینه ظرفیت پردازش هم‌زمان پیام‌ها، فایل‌ها و پاسخ را محدود می‌کند.|8 3
 7|بازیابی اطلاعات (RAG)|سامانه ابتدا بخش‌های مرتبط از اسناد را پیدا می‌کند و سپس آن‌ها را در اختیار مدل می‌گذارد تا بر اساسشان پاسخ دهد.|41 42 43
@@ -184,15 +197,16 @@ const topics=Object.fromEntries(`
 18|تست و بازبینی کد|پیش از پذیرش کد، تفاوت نسخه‌ها و نتیجهٔ آزمون‌ها را ببینید. از مدل بخواهید تابع اصلی را خط به خط توضیح دهد.|18 22 20
 20|تجربهٔ متخصصان|این ویدئوها نشان می‌دهند متخصصان چه کارهایی را به مدل می‌سپارند، کجا دخالت می‌کنند و چطور نتیجه را می‌سنجند.|20 31 37
 21|Andrej Karpathy|برای استفادهٔ عمومی، دموی کارپاتی را ببینید. برای تغییر نقش برنامه‌نویس به سخنرانی و گفت‌وگوها بروید. این گفت‌وگوها لایوکدینگ نیستند.|27 28 29 30
-22|Matt Pocock|مت پوکاک، سازندهٔ Total TypeScript، از سؤال‌های اولیه تا تعریف تسک و بازبینی کد را نشان می‌دهد.|25 26 21 22 23 24
+22|Matt Pocock|مت پوکاک، سازندهٔ Total TypeScript، از سؤال‌های اولیه تا تعریف تسک و بازبینی کد را نشان می‌دهد.|25 26 21 22 23 24 50
 23|سازندگان Bun، Django و Pi|این مجموعه شامل اجرای مشترک بوریس چرنی و جرد سامنر، ساخت ابزار شخصی سایمون ویلیسون و نگهداری Pi توسط ماریو زشنر است.|20 31 32 33
 24|تیم‌های VS Code و Figma|ببینید تیم‌های توسعه و طراحی چطور از ایجنت‌ها و اتصال ابزارها در یک محیط مشترک استفاده می‌کنند.|34 35 36 37
+31|Agentic Engineering Workflows|جورج هاتز در یک اجرای ضبط‌شده نشان می‌دهد چطور با ایجنت‌ها کد می‌زند. کون چن محیط کارش را از تنظیم حافظهٔ پروژه تا اجرای موازی چند ایجنت و بررسی تغییرات کد توضیح می‌دهد.|49 51
 29|پیگیری خبرها و روندها|Oossa برای مرور فارسی و کانال‌های پوکاک و کارپاتی برای یادگیری‌اند. برای تحلیل مدیریتی نیز می‌توانید گزارش‌های McKinsey و Gartner را دنبال کنید.|38 39 40 4
 `.trim().split('\n').map(row=>{
   const [id,title,description,refs]=row.split('|')
   return [Number(id),[title,description,refs]]
 }))
-const branches=[[0,1,2,3],[5,30,6,7,8],[10,11,12,13],[15,16,17,18],[20,21,22,23,24]]
+const branches=[[0,1,2,3],[5,30,6,7,8],[10,11,12,13],[15,16,17,18],[20,21,22,23,24,31]]
 const newsId=29, order=[...branches.flat(),newsId]
 const name=i=>topics[i][0],topIds=[5,27,20,25,31,3,1,28,34,36]
 let done=new Set(),key='bluAIroad.v1'
@@ -217,8 +231,9 @@ function parentLink(i){
 function render(){
 let out='<button class="start" onclick="topic(next())">'+(done.size===order.length?'مرور مسیر':done.size?'ادامهٔ مسیر':'شروع مسیر')+' ↓</button>'
 for(const ids of branches){
-  const left=ids.length===4?'M288 100 H372':'M288 50 H310 Q330 50 330 70 V130 Q330 150 310 150 H288 M330 100 H372'
-  out+=`<section class="branch" aria-labelledby="n${ids[0]}">
+  const five=ids.length===6
+  const left=five?'M288 33.33 H310 Q330 33.33 330 53 V147 Q330 166.67 310 166.67 H288 M288 100 H372':ids.length===4?'M288 100 H372':'M288 50 H310 Q330 50 330 70 V130 Q330 150 310 150 H288 M330 100 H372'
+  out+=`<section class="branch${five?' five':''}" aria-labelledby="n${ids[0]}">
     <svg class="wires" aria-hidden="true" viewBox="0 0 1000 200" preserveAspectRatio="none">
       <path d="${left} M712 50 H690 Q670 50 670 70 V130 Q670 150 690 150 H712 M670 100 H628"/>
     </svg>
