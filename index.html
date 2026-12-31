@@ -202,11 +202,10 @@ function node(i){
   </button>`
   return core?button:'<div class="leaf">'+button+'</div>'
 }
-function relatedTopics(i){
+function parentLink(i){
+  if(i%5===0)return ''
   const parent=i-i%5
-  const ids=i===parent?[1,2,3,4].map(n=>parent+n):[parent]
-  return '<div class="related"><h3>'+(i===parent?'زیرموضوع‌ها':'موضوع اصلی')+'</h3>'+
-    ids.map(j=>`<button onclick="topic(${j})"><bdi>${done.has(j)?'✓ ':''}${name(j)}</bdi>${arrow}</button>`).join('')+'</div>'
+  return `<div class="related"><h3>موضوع اصلی</h3><button onclick="topic(${parent})"><bdi>${done.has(parent)?'✓ ':''}${name(parent)}</bdi>${arrow}</button></div>`
 }
 function render(){
 let out='<button class="start" onclick="topic(next())">'+(done.size===30?'مرور مسیر':done.size?'ادامهٔ مسیر':'شروع مسیر')+' ↓</button>'
@@ -224,7 +223,7 @@ function next(){return topics.findIndex((t,i)=>!done.has(i))<0?0:topics.findInde
 function show(title,html){label.textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();else modal.querySelector(".close").focus();modal.scrollTop=0}
 function link(i){let [t,u,d,c]=resources[i];u=u.startsWith('@')?u.replace('@',academy):u.startsWith('http')?u:yt+u
 return '<div class="item"><a dir="auto" target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a><small>'+(d.includes('فارسی')?'':'انگلیسی • ')+d+'</small><div>'+(c?c.split(',').map(p=>{let ts=p.split(' ')[0],s=ts.split(':').reduce((n,x)=>60*n+Number(x),0);return '<a class="chapter" target="_blank" rel="noreferrer" href="'+u+'&amp;t='+s+'s"><bdi>'+ts+'</bdi> '+p.slice(ts.length)+'</a>'}).join(''):'')+'</div></div>'}
-function topic(i){let [t,d,q,r]=topics[i];show('موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(name(i)==='پیگیری خبرها و روندها'?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ پیوست خبری و ۲۱ منبع ↓</a>':'')+relatedTopics(i)+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
+function topic(i){let [t,d,q,r]=topics[i];show('موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(name(i)==='پیگیری خبرها و روندها'?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ پیوست خبری و ۲۱ منبع ↓</a>':'')+parentLink(i)+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
 function update(){try{localStorage.setItem(key,JSON.stringify([...done]))}catch{save.textContent='پیشرفت فقط تا بستن این صفحه باقی می‌ماند.'}modal.close();render()}
 function toggle(i){done.has(i)?done.delete(i):done.add(i);update();document.getElementById('n'+i).focus({preventScroll:true})}
 function resetAll(){show('بازنشانی','<p>تمام علامت‌های تکمیل از این مرورگر پاک شوند؟</p><button class="primary" onclick="done.clear();update()">پاک کردن پیشرفت</button><button class="jump" onclick="modal.close()">انصراف</button>')}
