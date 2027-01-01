@@ -80,13 +80,13 @@ article{padding:17px}footer{flex-wrap:wrap}}
 @media(max-width:850px){nav{gap:0 7px;flex-wrap:wrap;height:auto;min-height:74px}header button{min-height:46px}}
 </style>
 <body><header><nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17V7h14v10M12 7v10"/><path fill="white" d="M10 3h4v5h-4zM3 16h4v4H3zM10 16h4v4h-4zM17 16h4v4h-4z"/></svg>هوش مصنوعی</div>
-<button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="location.hash='news';document.getElementById('news').focus()">پیوست خبری</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
+<button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="location.hash='news';document.getElementById('news').focus()">پیوست منابع</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
 <div class="hero"><h1>نقشه راه هوش مصنوعی<svg class="plane" viewBox="0 0 160 110" fill="none" stroke="#1b3457" stroke-width="2.3" stroke-linejoin="round"><path stroke-dasharray="5 6" d="M3 96C55 107 85 59 59 58S59 105 109 52"/><path fill="#6095ff" d="M80 34L149 12 121 66 108 48Z"/><path fill="#e1eeff" d="M108 48L149 12 99 42 95 59Z"/><path d="M95 59L108 48 113 55Z" fill="#285ddc"/></svg></h1>
 <p>از کادر زرد شروع کنید. روی هر کادر بزنید تا توضیح و منابعش را ببینید.</p>
 <div class="legend"><span><i class="key"></i>موضوع اصلی</span><span><i class="key sub"></i>زیرموضوع</span><span><i class="key yes"></i>تکمیل‌شده</span></div></div>
 <main><div class="map" id="road"></div></main><aside id="news" tabindex="-1" aria-labelledby="news-title">
-<strong>پیوست · ۲۱ منبع</strong>
-<h2 id="news-title">پیگیری اخبار و تحولات هوش مصنوعی</h2>
+<strong>۵ دسته · ۲۵ منبع</strong>
+<h2 id="news-title">پیوست منابع و یادگیری مستمر</h2>
 <p>دیجیاتو و The Batch اخبار هوش مصنوعی را پوشش می‌دهند. جزئیات انتشار هر قابلیت را می‌توانید در اطلاعیهٔ رسمی شرکت سازنده بخوانید.</p>
 <details open><summary>رسانه‌های فارسی <small>(۴)</small></summary><div>
 <a target="_blank" rel="noopener noreferrer" href="https://digiato.com/topic/tech/artificial-intelligence"><bdi>دیجیاتو</bdi> ↗<span>اخبار هوش مصنوعی در ایران و جهان</span></a>
@@ -116,6 +116,12 @@ article{padding:17px}footer{flex-wrap:wrap}}
 <a target="_blank" rel="noopener noreferrer" href="https://www.oneusefulthing.org/"><bdi>Ethan Mollick · One Useful Thing</bdi> ↗<span>تأثیر هوش مصنوعی بر کار و آموزش</span></a>
 <a target="_blank" rel="noopener noreferrer" href="https://www.latent.space/"><bdi>Latent Space</bdi> ↗<span>گفت‌وگو با سازندگان ابزارهای هوش مصنوعی</span></a>
 <a target="_blank" rel="noopener noreferrer" href="https://www.bensbites.com/"><bdi>Ben’s Bites</bdi> ↗<span>مرور ابزارهای تازه و روش استفاده از آن‌ها</span></a>
+</div></details>
+<details id="channels"><summary>کانال‌های یوتیوب <small>(۴)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@mreflow"><bdi>Matt Wolfe</bdi> ↗<span>عمومی • مرور خبرهای هوش مصنوعی و معرفی ابزارهای تازه</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@nicksaraev"><bdi>Nick Saraev</bdi> ↗<span>متوسط • خودکارسازی کارها و ساخت ایجنت‌ها</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@mattpocockuk"><bdi>Matt Pocock</bdi> ↗<span>متوسط تا پیشرفته • توسعه و بازبینی نرم‌افزار با هوش مصنوعی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@AndrejKarpathy"><bdi>Andrej Karpathy</bdi> ↗<span>متوسط تا پیشرفته • مبانی شبکه‌های عصبی و تحلیل مدل‌های زبانی</span></a>
 </div></details>
 </aside><footer><span id="save">پیشرفت در این مرورگر ذخیره می‌شود.</span><button onclick="resetAll()">بازنشانی پیشرفت</button></footer>
 <dialog id="modal"><div class="actions"><strong id="label"></strong><button class="close" aria-label="بستن" onclick="modal.close()">×</button></div><article id="content"></article></dialog>
@@ -175,6 +181,9 @@ George Hotz · How I Actually Use Agentic Coding|erBX3gTZqJI|اجرای زنده
 NetworkChuck × Matt Pocock · How to Actually Code with AI|mU8WKII1gpk|گفت‌وگو و دموی عملی • از تعریف مسئله تا بازبینی کد|00:00 یادگیری برنامه‌نویسی,05:03 مشکلات Vibe Coding,12:35 دموی Grill with Docs,25:18 مشخصات پروژه و زمینه,34:35 ایجنت‌های کمکی و بازبینی کد,44:52 تست و اعتماد به خروجی,1:01:01 بهبود معماری,1:08:15 مهارت‌های ضروری
 Kun Chen · L8 Principal’s Agentic Engineering Workflow|iQyg-KypKAA|دموی فنی • محیط کار و مدیریت چند ایجنت|02:10 ترمینال,05:09 tmux,09:21 Agent Harnesses,11:24 حافظهٔ سراسری,14:50 حافظهٔ پروژه,16:12 استفاده از Skills,18:40 محدودیت‌های Skills,20:27 ورودی صوتی,24:25 برنامه‌ریزی تعاملی,28:29 اعتبارسنجی کد,33:12 کارهای طولانی,36:20 ایجنت‌های موازی و Worktree,40:23 First Mate,44:26 هدایت ایجنت‌ها
 Nick Saraev · How to Use AI Like The Top 1%|He-NyJjzWM0|ویدئو • تعامل روزمره با هوش مصنوعی • برای ضبط مکالمه رضایت افراد را بگیرید.|00:19 ورودی صوتی,00:52 جریان صوتی مداوم,02:16 نمایش مسئله,03:18 پرسش‌های مدل از کاربر,03:59 درخواست نقد,04:51 واگذاری مستقیم کار
+Nick Saraev · AI Agents Full Course 2026|EsTrWCV0Ph4|دورهٔ تکمیلی • حدود ۲ ساعت • متوسط تا پیشرفته|02:14 چند ایجنت با Chrome MCP,04:28 فرایند کار ایجنت‌ها,09:09 معماری ایجنت,13:18 مقایسهٔ سه پلتفرم,25:43 تغییر خودکار دستور سیستم,34:57 استانداردسازی با Skills,39:03 هماهنگی چند ایجنت,56:07 اجماع بین ایجنت‌ها
+Matt Wolfe|https://www.youtube.com/@mreflow|کانال • عمومی • مرور خبرهای هوش مصنوعی و معرفی ابزارهای تازه
+Nick Saraev|https://www.youtube.com/@nicksaraev|کانال • متوسط • خودکارسازی کارها و ساخت ایجنت‌ها
 `.trim().split('\n').map(s=>s.split('|'))
 // Keep the original topic IDs so saved progress survives curriculum changes.
 const topics=Object.fromEntries(`
@@ -187,7 +196,7 @@ const topics=Object.fromEntries(`
 6|توکن و پنجرهٔ زمینه|توکن واحد پردازش متن است و می‌تواند بخشی از یک کلمه باشد. پنجرهٔ زمینه ظرفیت پردازش هم‌زمان پیام‌ها، فایل‌ها و پاسخ را محدود می‌کند.|8 3
 7|بازیابی اطلاعات (RAG)|سامانه ابتدا بخش‌های مرتبط از اسناد را پیدا می‌کند و سپس آن‌ها را در اختیار مدل می‌گذارد تا بر اساسشان پاسخ دهد.|41 42 43
 8|پرامپت‌نویسی|درخواست روشن شامل کار مورد نظر، مخاطب، منبع و قالب تحویل است. نمونهٔ خروجی مطلوب هم به مدل کمک می‌کند.|13 14 16
-10|ایجنت‌ها و ابزارها|برای گزارش پیشرفت، ایجنت مراحل را پیش می‌برد، ابزار اطلاعات را می‌گیرد، مدل متن می‌سازد و یک Skill می‌تواند قالب گزارش را تعیین کند. برای ارزیابی ایجنت، هم نتیجهٔ نهایی و هم نحوهٔ استفاده از ابزارها را می‌سنجیم.|5 6 7 12 48
+10|ایجنت‌ها و ابزارها|برای گزارش پیشرفت، ایجنت مراحل را پیش می‌برد، ابزار اطلاعات را می‌گیرد، مدل متن می‌سازد و یک Skill می‌تواند قالب گزارش را تعیین کند. برای ارزیابی ایجنت، هم نتیجهٔ نهایی و هم نحوهٔ استفاده از ابزارها را می‌سنجیم.|5 6 7 12 48 53
 11|Agent و Subagent|ایجنت برای رسیدن به هدف بین تصمیم‌گیری، اجرای ابزار و بررسی نتیجه رفت‌وبرگشت می‌کند. یک ایجنت کمکی می‌تواند بخش مشخصی را مستقل بررسی کند.|7 30 37
 12|Tool Calling و MCP|فراخوانی ابزار یعنی مدل درخواست اجرای یک عملیات را می‌دهد. MCP روشی استاندارد برای معرفی و اتصال ابزارها و منابع داده به برنامه‌های AI است.|10 12 36 35
 13|Skills و Hooks|Skill دستورالعمل قابل استفادهٔ مجدد برای یک کار است. Hook عملیات مشخصی را با وقوع یک رویداد، مثلاً پس از تغییر یک فایل، اجرا می‌کند.|9 11 25
@@ -201,7 +210,7 @@ const topics=Object.fromEntries(`
 23|سازندگان Bun، Django و Pi|این مجموعه شامل اجرای مشترک بوریس چرنی و جرد سامنر، ساخت ابزار شخصی سایمون ویلیسون و نگهداری Pi توسط ماریو زشنر است.|20 31 32 33
 24|تیم‌های VS Code و Figma|ببینید تیم‌های توسعه و طراحی چطور از ایجنت‌ها و اتصال ابزارها در یک محیط مشترک استفاده می‌کنند.|34 35 36 37
 31|Agentic Engineering Workflows|جورج هاتز در یک اجرای ضبط‌شده نشان می‌دهد چطور با ایجنت‌ها کد می‌زند. کون چن محیط کارش را از تنظیم حافظهٔ پروژه تا اجرای موازی چند ایجنت و بررسی تغییرات کد توضیح می‌دهد.|49 51
-29|پیگیری خبرها و روندها|Oossa برای مرور فارسی و کانال‌های پوکاک و کارپاتی برای یادگیری‌اند. برای تحلیل مدیریتی نیز می‌توانید گزارش‌های McKinsey و Gartner را دنبال کنید.|38 39 40 4
+29|پیگیری خبرها و روندها|برای مرور خبرها به فارسی، خبرنامهٔ Oossa و به انگلیسی، کانال مت وُلف را ببینید. نیک سارایف روی اتوماسیون، مت پوکاک روی کدنویسی و آندری کارپاتی روی سازوکار مدل‌ها تمرکز دارند.|38 54 55 39 40 4
 `.trim().split('\n').map(row=>{
   const [id,title,description,refs]=row.split('|')
   return [Number(id),[title,description,refs]]
@@ -250,7 +259,7 @@ function next(){return order.find(i=>!done.has(i))??order[0]}
 function show(title,html){label.textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();else modal.querySelector(".close").focus();modal.scrollTop=0}
 function link(i){let [t,u,d,c]=resources[i];u=u.startsWith('@')?u.replace('@',academy):u.startsWith('http')?u:yt+u
 return '<div class="item"><a dir="auto" target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a><small>'+(d.includes('فارسی')?'':'انگلیسی • ')+d+'</small><div>'+(c?c.split(',').map(p=>{let ts=p.split(' ')[0],s=ts.split(':').reduce((n,x)=>60*n+Number(x),0);return '<a class="chapter" target="_blank" rel="noreferrer" href="'+u+'&amp;t='+s+'s"><bdi>'+ts+'</bdi> '+p.slice(ts.length)+'</a>'}).join(''):'')+'</div></div>'}
-function topic(i){const [,d,r]=topics[i],position=order.indexOf(i),following=order[(position+1)%order.length];show('موضوع '+fa(position+1)+' از '+fa(order.length),'<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(i===newsId?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ پیوست خبری و ۲۱ منبع ↓</a>':'')+parentLink(i)+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+following+')">بعدی ← '+name(following)+'</button>')}
+function topic(i){const [,d,r]=topics[i],position=order.indexOf(i),following=order[(position+1)%order.length];show('موضوع '+fa(position+1)+' از '+fa(order.length),'<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(i===newsId?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ ۲۵ منبع و کانال در پیوست ↓</a>':'')+parentLink(i)+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+following+')">بعدی ← '+name(following)+'</button>')}
 function update(){try{localStorage.setItem(key,JSON.stringify([...done]))}catch{save.textContent='پیشرفت فقط تا بستن این صفحه باقی می‌ماند.'}modal.close();render()}
 function toggle(i){done.has(i)?done.delete(i):done.add(i);update();document.getElementById('n'+i).focus({preventScroll:true})}
 function resetAll(){show('بازنشانی','<p>تمام علامت‌های تکمیل از این مرورگر پاک شوند؟</p><button class="primary" onclick="done.clear();update()">پاک کردن پیشرفت</button><button class="jump" onclick="modal.close()">انصراف</button>')}
