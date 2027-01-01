@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>نقشه راه هوش مصنوعی | بلو بانک</title>
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>نقشه راه هوش مصنوعی</title>
 <style>
 @font-face{font-family:Vazirmatn;font-weight:400;font-style:normal;font-display:swap;src:url("./fonts/Vazirmatn-Regular.woff2") format("woff2")}
 @font-face{font-family:Vazirmatn;font-weight:700;font-style:normal;font-display:swap;src:url("./fonts/Vazirmatn-Bold.woff2") format("woff2")}
@@ -6,23 +6,124 @@
 button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none}button:hover,a:hover{color:var(--blue)}button:focus-visible,a:focus-visible{outline:3px solid #599aff;outline-offset:3px}
 header,nav,header button,.brand,.legend,.meter,.actions,.start,footer{display:flex;align-items:center;gap:12px}
 header{background:white;border-bottom:1px solid #dfe3e9}nav{width:min(1140px,94%);margin:auto;height:74px;gap:28px}.brand{font-weight:bold;font-size:17px}.brand svg{background:var(--blue);border-radius:11px;padding:6px;color:white;width:38px;height:38px}header button{height:100%;font-size:14px;gap:7px;padding:0 3px}header button:first-of-type{border-bottom:3px solid var(--blue);color:var(--blue);font-weight:bold}.meter{margin-right:auto;gap:10px;font-size:13px;font-weight:bold}.track{background:#e8ecf3;border-radius:20px;width:114px;height:7px;overflow:hidden}#bar{height:100%;background:#0fa67b}
-svg{vertical-align:middle;flex-shrink:0}.hero{text-align:center;padding:44px 12px 32px;background:white}h1{font-size:clamp(29px,4vw,47px);line-height:1.55;margin:0 auto 6px;position:relative;width:fit-content}h1:after{content:"";position:absolute;bottom:1px;left:1%;width:45%;height:7px;border-top:4px solid #ffc833;border-radius:50%;transform:rotate(-2deg)}.plane{position:absolute;right:108%;top:-19px;width:151px}.hero p{margin:5px 0 18px;color:#516078}.legend{justify-content:center;gap:24px;font-size:13px}.legend span{display:flex;align-items:center;gap:7px}.key{width:15px;height:15px;border:1.6px solid;border-radius:4px;background:var(--gold)}.key.sub{background:white}.key.lab{background:#e4edff}.key.yes{background:#b4f1d7}
-main{border-block:1px solid #d9e0ea;background:radial-gradient(#d6dfea .95px,transparent 1.15px) center top/20px 20px;padding:26px 0 32px}.map{width:min(926px,95%);position:relative;margin:auto}.map:before{content:"";position:absolute;top:15px;bottom:16px;left:calc(50% - 1.5px);width:3px;background:var(--blue)}
+svg{vertical-align:middle;flex-shrink:0}.hero{text-align:center;padding:44px 12px 32px;background:white}h1{font-size:clamp(29px,4vw,47px);line-height:1.55;margin:0 auto 6px;position:relative;width:fit-content}h1:after{content:"";position:absolute;bottom:1px;left:1%;width:45%;height:7px;border-top:4px solid #ffc833;border-radius:50%;transform:rotate(-2deg)}.plane{position:absolute;right:108%;top:-19px;width:151px}.hero p{margin:5px 0 18px;color:#516078}.legend{justify-content:center;gap:24px;font-size:13px}.legend span{display:flex;align-items:center;gap:7px}.key{width:15px;height:15px;border:1.6px solid;border-radius:4px;background:var(--gold)}.key.sub{background:white}.key.yes{background:#b4f1d7}
+main{border-block:1px solid #d9e0ea;background:radial-gradient(#d6dfea .95px,transparent 1.15px) center top/20px 20px;padding:34px 0 44px}.map{width:min(1110px,94%);position:relative;margin:auto}.map:before{content:"";position:absolute;top:15px;bottom:16px;left:calc(50% - 1.5px);width:3px;background:var(--blue)}
 .start{position:relative;background:var(--line);color:white;margin:auto;justify-content:center;width:fit-content;border-radius:30px;font-size:13px;font-weight:bold;padding:5px 19px;gap:7px}.start:hover{color:#ffdc54}
-section{position:relative;display:grid;grid-template-columns:29% 27% 29%;justify-content:space-between;align-items:center;height:198px}
-.wires{position:absolute;inset:0;width:100%;height:100%;stroke:var(--blue);stroke-width:2.4;stroke-dasharray:6 5;fill:none;direction:ltr}
-.stack{display:grid;gap:16px}.node{position:relative;border:2px solid var(--line);border-radius:9px;min-height:54px;background:white;box-shadow:0 3px var(--line);font-size:15px;font-weight:bold;display:flex;align-items:center;justify-content:center;padding:5px 26px;line-height:1.65;transition:transform .15s}.node:hover{transform:translateY(-3px);box-shadow:0 5px var(--line)}.node i{position:absolute;right:11px;width:13px;height:13px;border:1.6px solid #98a7be;border-radius:50%}.lab{background:#e4edff}.core{background:var(--gold);font-size:18px;min-height:70px;gap:10px;padding:8px 10px}.core b{font:700 14px monospace;border-left:1.5px solid #99842a;padding-left:9px}.node.done{background:#b4f1d7}.done i{background:#10785c;border-color:#10785c}.done i:after{content:'✓';color:white;font:11px Arial;display:block}.week{position:relative;background:#f8faff;color:#164acb;border:1.5px solid #7d9de9;font-size:12px;font-weight:bold;border-radius:6px;width:fit-content;margin:auto;padding:2px 14px}.week:first-of-type{margin-top:24px}
+
+/* Each half of a branch has the same height, even when a label wraps. */
+.branch{position:relative;display:grid;grid-template-columns:29% 26% 29%;grid-template-rows:1fr 1fr;justify-content:space-between;margin:32px 0;isolation:isolate}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;direction:ltr;stroke:#668ae5;stroke-width:2.5;fill:none;transition:stroke .16s}
+.wires path{vector-effect:non-scaling-stroke}
+.branch:focus-within .wires,.branch:hover .wires{stroke:var(--blue)}
+.leaf{display:flex;padding:12px 0;position:relative}
+.leaf:nth-of-type(3){grid-column:3;grid-row:1}
+.leaf:nth-of-type(3):last-child{grid-row:1/3;align-self:center}
+.leaf:nth-of-type(4){grid-column:3;grid-row:2}
+@media(min-width:681px){
+  .branch.five{grid-template-rows:repeat(6,1fr)}
+  .five .core{grid-row:1/7}
+  .five .leaf:nth-of-type(1){grid-area:1/1/4/2;align-self:center}
+  .five .leaf:nth-of-type(2){grid-area:4/1/7/2;align-self:center}
+  .five .leaf:nth-of-type(3){grid-area:1/3/3/4}
+  .five .leaf:nth-of-type(4){grid-area:3/3/5/4}
+  .five .leaf:nth-of-type(5){grid-area:5/3/7/4}
+}
+.node{position:relative;width:100%;display:flex;align-items:center;text-align:right;gap:12px;min-height:74px;padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:white;box-shadow:0 3px var(--line);font-size:16px;font-weight:bold;line-height:1.55;transition:background .16s,box-shadow .16s,border-color .16s}
+.node .copy{display:grid;gap:3px;flex:1;min-width:0}
+.node small{font-size:12px;font-weight:400;color:#455b7b}
+.node .arrow,.related .arrow{color:#245ae4;transition:transform .16s}
+.node:is(:hover,:focus-visible){border-color:var(--blue);box-shadow:0 4px var(--blue),0 0 0 5px #245ae414;color:#173fa7}
+.node:is(:hover,:focus-visible) .arrow,.related button:hover .arrow{transform:translateX(-4px)}
+.node:active{box-shadow:0 1px var(--blue)}
+
+.core{grid-column:2;grid-row:1/3;align-self:center;background:var(--gold);font-size:18px;min-height:92px}
+.core small,.core .arrow{color:#493a04}
+.core b{font:700 15px monospace;border-left:1.5px solid #99842a;padding-left:10px}
+.node.done{background:#b4f1d7}
+.done small{color:#135944}
+.related{margin:18px 0}
+.related button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:right;border-bottom:1px solid #dfe5ec;min-height:44px;font-weight:bold;padding:7px 4px}
+.related button:hover{background:#f3f6fd}
 footer{justify-content:center;padding:20px;font-size:13px;color:#53617a}
-dialog{border:none;color:inherit;width:min(535px,95vw);padding:0;border-radius:17px;max-height:88dvh;box-shadow:0 16px 70px #16264533}dialog::backdrop{background:#0e1e3c66}article{padding:24px;line-height:2}.actions{justify-content:space-between;position:sticky;top:0;background:white;z-index:2;padding:14px 21px;border-bottom:1px solid #e1e6ef;color:#4a6081;font-size:13px}.close{font:26px Arial;background:#eef2f8;border-radius:50%;width:34px;height:34px}h2{font-size:23px;margin:0 0 6px;line-height:1.6}h3{font-size:16px;margin:20px 0 4px}p{margin:5px 0 13px}.tip{background:#fff7d7;padding:12px 16px;border-radius:9px;font-size:14px}.primary{background:var(--blue);color:white;border-radius:9px;padding:9px 16px;font-weight:bold;width:100%}.primary:hover{background:#133fb3;color:white}.item{padding:13px 0;border-bottom:1px solid #dfe5ec}.item a{overflow-wrap:anywhere;color:#184ebf;text-decoration:none;font-weight:bold;display:block}.item a:hover{text-decoration:underline}small{color:#56698a}.item .chapter{display:inline-block;font-size:12px;background:#edf3ff;margin:3px;border-radius:5px;padding:2px 7px}.filters{display:flex;gap:8px;margin:12px 0}input,select{min-width:0;border:1px solid #b5c3d7;border-radius:8px;padding:8px;background:white}input{flex:1}.jump{display:block;color:#154cb5;text-align:right;padding:6px 0}
+dialog{border:none;color:inherit;width:min(535px,95vw);padding:0;border-radius:17px;max-height:88dvh;box-shadow:0 16px 70px #16264533}dialog::backdrop{background:#0e1e3c66}article{padding:24px;line-height:2}.actions{justify-content:space-between;position:sticky;top:0;background:white;z-index:2;padding:14px 21px;border-bottom:1px solid #e1e6ef;color:#4a6081;font-size:13px}.close{font:26px Arial;background:#eef2f8;border-radius:50%;width:34px;height:34px}h2{font-size:23px;margin:0 0 6px;line-height:1.6}h3{font-size:16px;margin:20px 0 4px}p{margin:5px 0 13px}.primary{background:var(--blue);color:white;border-radius:9px;padding:9px 16px;font-weight:bold;width:100%}.primary:hover{background:#133fb3;color:white}.item{padding:13px 0;border-bottom:1px solid #dfe5ec}.item a{overflow-wrap:anywhere;color:#184ebf;text-decoration:none;font-weight:bold;display:block}.item a:hover{text-decoration:underline}small{color:#56698a}.item .chapter{display:inline-block;font-size:12px;background:#edf3ff;margin:3px;border-radius:5px;padding:2px 7px}.filters{display:flex;gap:8px;margin:12px 0}input,select{min-width:0;border:1px solid #b5c3d7;border-radius:8px;padding:8px;background:white}input{flex:1}.jump{display:block;color:#154cb5;text-align:right;padding:6px 0}
 @media(max-width:800px){.plane{display:none}nav{gap:15px}.track{width:65px}.node{font-size:14px}.core{font-size:16px}.node i{right:6px}}
-@media(max-width:680px){nav{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:10px}.brand{font-size:15px}.brand svg{width:31px;height:31px}.meter{order:1}.track{width:53px}header button{order:2;height:46px;font-size:12px;margin:auto}.hero{padding:24px 8px 19px}.hero p{font-size:13px}.legend{gap:11px;font-size:11px}.key{width:12px;height:12px}section{display:grid;grid-template-columns:48% 48%;grid-template-rows:auto auto;height:auto;padding:22px 0 26px;gap:19px 4%}.core{z-index:1;grid-column:1/3;grid-row:1;width:65%;justify-self:center;min-height:54px}.wires{display:none}.stack{position:relative;gap:11px}.stack:before{content:"";position:absolute;left:50%;height:calc(100% + 19px);bottom:0;border-left:2px dashed var(--blue)}.node:not(.core){font-size:12px;padding:4px 16px;min-height:51px}.node i{width:11px;height:11px;right:4px}.stack .node:first-child:before{content:"";position:absolute;bottom:calc(100% + 19px);width:20%;border-top:2px dashed var(--blue)}.stack:last-child .node:first-child:before{left:50%}.stack:first-of-type .node:first-child:before{right:50%}article{padding:17px}footer{flex-wrap:wrap}}
+@media(max-width:680px){nav{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:10px}.brand{font-size:15px}.brand svg{width:31px;height:31px}.meter{order:1}.track{width:53px}header button{order:2;height:46px;font-size:12px;margin:auto}.hero{padding:24px 8px 19px}.hero p{font-size:13px}.legend{gap:11px;font-size:11px}.key{width:12px;height:12px}
+.legend{flex-wrap:wrap}
+.map{width:92%}
+.map:before{left:auto;right:13px}
+.map .start{margin-inline:0 auto}
+.branch{display:block;margin:26px 0 36px}
+.wires{display:none}
+.leaf{margin-right:40px;padding:0;margin-top:18px}
+.leaf:before{content:"";position:absolute;top:50%;right:-26px;width:27px;border-top:2px solid var(--blue)}
+.leaf:after{content:"";position:absolute;right:-30px;top:calc(50% - 3px);width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.node{min-height:62px;padding:9px 13px;font-size:14px}
+.core{min-height:76px;font-size:17px}
+article{padding:17px}footer{flex-wrap:wrap}}
+@media(min-width:681px) and (max-width:950px){
+.node{padding:9px;gap:6px;font-size:14px}
+.core b{padding-left:6px;font-size:12px}
+.node small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.node,.node .arrow,.wires,.related .arrow{transition:none}}
+#news{width:min(926px,92%);margin:44px auto;scroll-margin:20px}
+#news strong,#news a{color:var(--blue)}
+#news h2{margin:6px 0;font-size:clamp(20px,4vw,27px)}
+#news p{line-height:2;max-width:76ch}
+#news details{background:white;border:1px solid #ccd5e5;margin:10px 0;border-radius:12px}
+#news summary{padding:16px;cursor:pointer;font-weight:bold}
+#news summary::marker{color:var(--blue)}
+#news details div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;padding:0 14px 14px}
+#news a{background:#f3f6fd;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none}
+#news a:hover{background:#fff3bd}
+#news span{display:block;color:#354460;font-weight:400;font-size:13px;margin-top:5px}
+@media(max-width:850px){nav{gap:0 7px;flex-wrap:wrap;height:auto;min-height:74px}header button{min-height:46px}}
 </style>
-<body><header><nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17V7h14v10M12 7v10"/><path fill="white" d="M10 3h4v5h-4zM3 16h4v4H3zM10 16h4v4h-4zM17 16h4v4h-4z"/></svg>بلو بانک</div>
-<button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="plan()">برنامه ۴ هفته‌ای</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
+<body><header><nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17V7h14v10M12 7v10"/><path fill="white" d="M10 3h4v5h-4zM3 16h4v4H3zM10 16h4v4h-4zM17 16h4v4h-4z"/></svg>هوش مصنوعی</div>
+<button onclick="scrollTo(0,0)">نقشه راه</button><button onclick="library()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h5v14H2zM10 3v14M13 3l4 14"/></svg>منابع</button><button onclick="location.hash='news';document.getElementById('news').focus()">پیوست منابع</button><div class="meter"><span id="counter"></span><div class="track"><div id="bar"></div></div><b id="pct"></b></div></nav></header>
 <div class="hero"><h1>نقشه راه هوش مصنوعی<svg class="plane" viewBox="0 0 160 110" fill="none" stroke="#1b3457" stroke-width="2.3" stroke-linejoin="round"><path stroke-dasharray="5 6" d="M3 96C55 107 85 59 59 58S59 105 109 52"/><path fill="#6095ff" d="M80 34L149 12 121 66 108 48Z"/><path fill="#e1eeff" d="M108 48L149 12 99 42 95 59Z"/><path d="M95 59L108 48 113 55Z" fill="#285ddc"/></svg></h1>
-<p>از شناخت مدل‌های زبانی تا ساخت اولین پروژه با AI</p>
-<div class="legend"><span><i class="key"></i>موضوع اصلی</span><span><i class="key sub"></i>زیرموضوع</span><span><i class="key lab"></i>تمرین عملی</span><span><i class="key yes"></i>تکمیل‌شده</span></div></div>
-<main><div class="map" id="road"></div></main><footer><span id="save">پیشرفت در این مرورگر ذخیره می‌شود.</span><button onclick="resetAll()">بازنشانی پیشرفت</button></footer>
+<p>از کادر زرد شروع کنید. روی هر کادر بزنید تا توضیح و منابعش را ببینید.</p>
+<div class="legend"><span><i class="key"></i>موضوع اصلی</span><span><i class="key sub"></i>زیرموضوع</span><span><i class="key yes"></i>تکمیل‌شده</span></div></div>
+<main><div class="map" id="road"></div></main><aside id="news" tabindex="-1" aria-labelledby="news-title">
+<strong>۵ دسته · ۲۵ منبع</strong>
+<h2 id="news-title">پیوست منابع و یادگیری مستمر</h2>
+<p>دیجیاتو و The Batch اخبار هوش مصنوعی را پوشش می‌دهند. جزئیات انتشار هر قابلیت را می‌توانید در اطلاعیهٔ رسمی شرکت سازنده بخوانید.</p>
+<details open><summary>رسانه‌های فارسی <small>(۴)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://digiato.com/topic/tech/artificial-intelligence"><bdi>دیجیاتو</bdi> ↗<span>اخبار هوش مصنوعی در ایران و جهان</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.zoomit.ir/"><bdi>زومیت</bdi> ↗<span>خبرهای فناوری و بررسی محصولات</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://peivast.com/"><bdi>پیوست</bdi> ↗<span>فناوری و کسب‌وکار در ایران</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://oossa.com/fa/newsletter/archive"><bdi>Oossa</bdi> ↗<span>آرشیو خبرنامهٔ فارسی هوش مصنوعی</span></a>
+</div></details>
+<details ><summary>اخبار و خبرنامه‌های انگلیسی <small>(۷)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://www.therundown.ai/"><bdi>The Rundown AI</bdi> ↗<span>مرور کوتاه خبرهای روز</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.superhuman.ai/"><bdi>Superhuman AI</bdi> ↗<span>معرفی ابزارها و کاربردهای روزمره</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://tldr.tech/ai"><bdi>TLDR AI</bdi> ↗<span>خلاصهٔ پیشرفت‌های فنی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://techcrunch.com/category/artificial-intelligence/"><bdi>TechCrunch AI</bdi> ↗<span>محصولات و استارتاپ‌ها</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.theverge.com/ai-artificial-intelligence"><bdi>The Verge AI</bdi> ↗<span>تأثیر فناوری‌های جدید بر کاربران</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.deeplearning.ai/the-batch/"><bdi>The Batch</bdi> ↗<span>مرور اخبار توسط تیم اندرو اِن‌جی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://news.ycombinator.com/"><bdi>Hacker News</bdi> ↗<span>گفت‌وگوهای جامعهٔ توسعه‌دهندگان</span></a>
+</div></details>
+<details ><summary>اطلاعیه‌ها و وبلاگ‌های رسمی <small>(۶)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://openai.com/news/"><bdi>OpenAI News</bdi> ↗<span>مدل‌ها و محصولات OpenAI</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/news"><bdi>Anthropic News</bdi> ↗<span>معرفی نسخه‌ها و قابلیت‌های Claude</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/engineering"><bdi>Anthropic Engineering</bdi> ↗<span>تجربه‌های مهندسی و ساخت ایجنت</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://deepmind.google/blog/"><bdi>Google DeepMind</bdi> ↗<span>پژوهش‌ها و مدل‌های گوگل</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/blog"><bdi>Hugging Face</bdi> ↗<span>مدل‌های باز و ابزارهای یادگیری ماشین</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.blog/ai-and-ml/"><bdi>GitHub Blog</bdi> ↗<span>کدنویسی با هوش مصنوعی و Copilot</span></a>
+</div></details>
+<details ><summary>تحلیل و تجربهٔ متخصصان <small>(۴)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://simonwillison.net/"><bdi>Simon Willison</bdi> ↗<span>آزمایش ابزارها و مدل‌های زبانی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.oneusefulthing.org/"><bdi>Ethan Mollick · One Useful Thing</bdi> ↗<span>تأثیر هوش مصنوعی بر کار و آموزش</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.latent.space/"><bdi>Latent Space</bdi> ↗<span>گفت‌وگو با سازندگان ابزارهای هوش مصنوعی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.bensbites.com/"><bdi>Ben’s Bites</bdi> ↗<span>مرور ابزارهای تازه و روش استفاده از آن‌ها</span></a>
+</div></details>
+<details id="channels"><summary>کانال‌های یوتیوب <small>(۴)</small></summary><div>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@mreflow"><bdi>Matt Wolfe</bdi> ↗<span>عمومی • مرور خبرهای هوش مصنوعی و معرفی ابزارهای تازه</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@nicksaraev"><bdi>Nick Saraev</bdi> ↗<span>متوسط • خودکارسازی کارها و ساخت ایجنت‌ها</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@mattpocockuk"><bdi>Matt Pocock</bdi> ↗<span>متوسط تا پیشرفته • توسعه و بازبینی نرم‌افزار با هوش مصنوعی</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@AndrejKarpathy"><bdi>Andrej Karpathy</bdi> ↗<span>متوسط تا پیشرفته • مبانی شبکه‌های عصبی و تحلیل مدل‌های زبانی</span></a>
+</div></details>
+</aside><footer><span id="save">پیشرفت در این مرورگر ذخیره می‌شود.</span><button onclick="resetAll()">بازنشانی پیشرفت</button></footer>
 <dialog id="modal"><div class="actions"><strong id="label"></strong><button class="close" aria-label="بستن" onclick="modal.close()">×</button></div><article id="content"></article></dialog>
 <script>
 const fa=n=>n.toLocaleString('fa-IR'),yt='https://www.youtube.com/watch?v=',academy='https://academy.claude.com/courses/claude-code-101'
@@ -32,7 +133,6 @@ Andrew Ng · Generative AI for Everyone|https://www.coursera.org/learn/generativ
 میلاد ایکس تاکس • هوش مصنوعی چطور کار می‌کند؟|https://mediafarsi.com/video/-CghYm_Ul0U|فارسی • ویدئو • ۷ دقیقه
 3Blue1Brown · Large Language Models Explained Briefly|https://www.3blue1brown.com/lessons/mini-llm/|ویدئو • توضیح تصویری مدل زبانی
 Code.org · How AI Works|https://code.org/en-US/curriculum/how-artificial-intelligence-works|ویدئو • یادگیری ماشین، تصویر و سوگیری
-Google · Teachable Machine|https://teachablemachine.withgoogle.com/|ابزار • آموزش مدل بدون کدنویسی
 Anthropic · Claude Code 101|@|دوره • ۱۲ درس، حدود ۹۰ دقیقه
 What Is Claude Code?|@/what-is-claude-code|درس • ۵ دقیقه
 How Claude Code Works|@/how-claude-code-works|درس • ۵ دقیقه
@@ -69,60 +169,101 @@ Vibe Code Camp · Live Marathon|5YBjll9XJlw|اجرای زنده • حدود ۸ 
 Oossa|https://oossa.com/fa/newsletter/archive|فارسی • خبرنامه تحولات هوش مصنوعی
 Matt Pocock · Total TypeScript|https://www.youtube.com/@mattpocockuk|کانال • توسعه نرم‌افزار با AI
 Andrej Karpathy|https://www.youtube.com/@AndrejKarpathy|کانال • مفاهیم و تحلیل‌ها
+پارس‌پک · RAG چیست و چگونه کار می‌کند؟|https://parspack.com/blog/technology-news/what-is-rag|فارسی • مقاله • توضیح مفهومی و مثال اختیاری با پایتون
+IBM · What is Retrieval-Augmented Generation (RAG)?|https://www.ibm.com/think/videos/rag|ویدئو • بازیابی اسناد و تولید پاسخ با مدل زبانی
+IBM · What is RAG?|https://www.ibm.com/think/topics/retrieval-augmented-generation|مقاله • مراحل بازیابی و تولید پاسخ با مثال
+Artificial Analysis · LLM Leaderboard|https://artificialanalysis.ai/leaderboards/models|ابزار تعاملی • مقایسهٔ عملکرد، هزینه، سرعت و ظرفیت زمینهٔ مدل‌ها
+بنچمارک مدل‌های هوش مصنوعی چیست؟ · 1DM|https://1dm.ir/glossary/ai-benchmark/|فارسی • مقاله • خواندن جدول امتیازها و محدودیت‌های بنچمارک‌ها برای زبان فارسی
+IBM · What Are LLM Benchmarks?|https://www.ibm.com/think/topics/llm-benchmarks|مقاله • آشنایی با معیارهای سنجش دانش، استدلال و کدنویسی
+OpenAI · Evaluation Best Practices|https://developers.openai.com/api/docs/guides/evaluation-best-practices/|راهنما • انتخاب نمونه‌های واقعی، تعریف معیار موفقیت و ارزیابی پاسخ‌ها
+Anthropic · Demystifying Evals for AI Agents|https://www.anthropic.com/research/demystifying-evals-for-ai-agents|مقالهٔ تکمیلی • ارزیابی عملکرد ایجنت در کارهای چندمرحله‌ای
+George Hotz · How I Actually Use Agentic Coding|erBX3gTZqJI|اجرای زندهٔ ضبط‌شده • برنامه‌نویسی با ایجنت‌ها • پیشرفته
+NetworkChuck × Matt Pocock · How to Actually Code with AI|mU8WKII1gpk|گفت‌وگو و دموی عملی • از تعریف مسئله تا بازبینی کد|00:00 یادگیری برنامه‌نویسی,05:03 مشکلات Vibe Coding,12:35 دموی Grill with Docs,25:18 مشخصات پروژه و زمینه,34:35 ایجنت‌های کمکی و بازبینی کد,44:52 تست و اعتماد به خروجی,1:01:01 بهبود معماری,1:08:15 مهارت‌های ضروری
+Kun Chen · L8 Principal’s Agentic Engineering Workflow|iQyg-KypKAA|دموی فنی • محیط کار و مدیریت چند ایجنت|02:10 ترمینال,05:09 tmux,09:21 Agent Harnesses,11:24 حافظهٔ سراسری,14:50 حافظهٔ پروژه,16:12 استفاده از Skills,18:40 محدودیت‌های Skills,20:27 ورودی صوتی,24:25 برنامه‌ریزی تعاملی,28:29 اعتبارسنجی کد,33:12 کارهای طولانی,36:20 ایجنت‌های موازی و Worktree,40:23 First Mate,44:26 هدایت ایجنت‌ها
+Nick Saraev · How to Use AI Like The Top 1%|He-NyJjzWM0|ویدئو • تعامل روزمره با هوش مصنوعی • برای ضبط مکالمه رضایت افراد را بگیرید.|00:19 ورودی صوتی,00:52 جریان صوتی مداوم,02:16 نمایش مسئله,03:18 پرسش‌های مدل از کاربر,03:59 درخواست نقد,04:51 واگذاری مستقیم کار
+Nick Saraev · AI Agents Full Course 2026|EsTrWCV0Ph4|دورهٔ تکمیلی • حدود ۲ ساعت • متوسط تا پیشرفته|02:14 چند ایجنت با Chrome MCP,04:28 فرایند کار ایجنت‌ها,09:09 معماری ایجنت,13:18 مقایسهٔ سه پلتفرم,25:43 تغییر خودکار دستور سیستم,34:57 استانداردسازی با Skills,39:03 هماهنگی چند ایجنت,56:07 اجماع بین ایجنت‌ها
+Matt Wolfe|https://www.youtube.com/@mreflow|کانال • عمومی • مرور خبرهای هوش مصنوعی و معرفی ابزارهای تازه
+Nick Saraev|https://www.youtube.com/@nicksaraev|کانال • متوسط • خودکارسازی کارها و ساخت ایجنت‌ها
 `.trim().split('\n').map(s=>s.split('|'))
-const topics=`
-مبانی هوش مصنوعی|تشخیص هرزنامه یک مسئلهٔ دسته‌بندی است. نوشتن پاسخ برای همان ایمیل نمونه‌ای از تولید متن است. هر دو کاربرد هوش مصنوعی‌اند.|دو کار روزمره پیدا کنید. کدام به تشخیص نیاز دارد و کدام به تولید؟|0 2 4
-یادگیری ماشین و عمیق|در یادگیری ماشین، مدل از مثال‌ها الگو می‌گیرد. یادگیری عمیق از شبکه‌های عصبی چندلایه برای یادگیری همین الگوها استفاده می‌کند.|توضیح دهید چرا عکس‌های آموزش و آزمون باید متفاوت باشند.|4 0
-هوش مصنوعی مولد|مدل مولد با تکیه بر الگوهای یادگرفته‌شده و ورودی فعلی، متن، تصویر یا کد می‌سازد. یک پاسخ روان ممکن است اشتباه باشد.|از مدل بخواهید یک خبر عمومی را در سه جمله بازنویسی کند. چه چیزی حذف شده؟|1 2
-مدل زبانی بزرگ (LLM)|مدل زبانی در هر گام میان توکن‌های احتمالی بعدی انتخاب می‌کند. این فرایند بارها تکرار می‌شود تا پاسخ کامل شود.|جملهٔ «امروز هوا خیلی» را سه جور کامل کنید. افزودن «در کویر» چطور انتخاب را تغییر می‌دهد؟|3 1
-*آموزش اولین مدل|با Teachable Machine یک مدل تصویری ساده بسازید. برای دو دستهٔ لیوان و خودکار، نمونه‌های متنوع جمع کنید.|پس‌زمینه را عوض کنید و روی چند تصویر تازه آزمایش کنید. مدل شیء را تشخیص می‌دهد یا پس‌زمینه را؟|5
-کار با مدل‌های زبانی|برای یک خروجی قابل بررسی، هدف، اطلاعات لازم، محدودیت‌ها و شکل پاسخ را مشخص کنید.|یک متن عمومی را انتخاب کنید و برای دو مخاطب متفاوت خلاصه بگیرید.|28 15
-توکن و پنجرهٔ زمینه|توکن واحد پردازش متن است و می‌تواند بخشی از یک کلمه باشد. پنجرهٔ زمینه ظرفیت پردازش هم‌زمان پیام‌ها، فایل‌ها و پاسخ را محدود می‌کند.|برای شروع یک گفت‌وگوی تازه، تصمیم‌های مهم پروژه را در پنج خط خلاصه کنید.|9 3
-بازیابی اطلاعات (RAG)|سامانه ابتدا بخش‌های مرتبط از اسناد را پیدا می‌کند و سپس آن‌ها را در اختیار مدل می‌گذارد تا بر اساسشان پاسخ دهد.|از میان سه خبر، پاراگراف مرتبط با یک سؤال را انتخاب کنید. اگر پاسخی نیست، مدل چه باید بگوید؟|9 28
-پرامپت‌نویسی|درخواست روشن شامل کار مورد نظر، مخاطب، منبع و قالب تحویل است. نمونهٔ خروجی مطلوب هم به مدل کمک می‌کند.|بنویسید «از این متن سه ادعا استخراج کن. کنار هر ادعا یک شاهد از متن بیاور و هر ابهام را مشخص کن.»|14 15 17
-*راستی‌آزمایی پاسخ|مدل ممکن است حتی برای یک ادعای اشتباه، منبعی ظاهراً معتبر بسازد.|شاهد هر سه ادعا را در متن اصلی پیدا کنید. موارد بدون شاهد را کنار بگذارید و خلاصه را اصلاح کنید.|28 30
-ایجنت‌ها و ابزارها|برای گزارش هفتگی، ایجنت مراحل را پیش می‌برد، ابزار اطلاعات را می‌گیرد، مدل متن می‌سازد و یک Skill می‌تواند قالب گزارش را تعیین کند.|روی کاغذ مشخص کنید داده از کجا می‌آید، چه کسی آن را می‌خواند و چه کسی انتشار را تأیید می‌کند.|6 7 8 13
-Agent و Subagent|ایجنت برای رسیدن به هدف بین تصمیم‌گیری، اجرای ابزار و بررسی نتیجه رفت‌وبرگشت می‌کند. یک ایجنت کمکی می‌تواند بخش مشخصی را مستقل بررسی کند.|برای بازبینی گزارش، کنترل اعداد و ویرایش متن را به دو نقش جدا بسپارید.|8 31 38
-Tool Calling و MCP|فراخوانی ابزار یعنی مدل درخواست اجرای یک عملیات را می‌دهد. MCP روشی استاندارد برای معرفی و اتصال ابزارها و منابع داده به برنامه‌های AI است.|در مثال Jira، اتصال را از عملیات «خواندن تسک‌ها» تفکیک کنید. چه مجوزی لازم است؟|11 13 37 36
-Skills و Hooks|Skill دستورالعمل قابل استفادهٔ مجدد برای یک کار است. Hook عملیات مشخصی را با وقوع یک رویداد، مثلاً پس از تغییر یک فایل، اجرا می‌کند.|قالب گزارش را در Skill بنویسید. یک بررسی خودکار برای خالی نبودن بخش‌ها پیشنهاد بدهید.|10 12 26
-*گزارش هفتگی پروژه|با سه تسک ساختگی شامل عنوان، وضعیت و موعد شروع کنید. فعلاً اتصال به سامانهٔ داخلی لازم نیست.|از مدل بخواهید کارهای تمام‌شده، تأخیرها و تصمیم‌های لازم را جدا کند. اعداد را با تسک‌ها تطبیق دهید.|13 26 37
-کدنویسی با Claude Code|در Vibe Coding ایده را به زبان طبیعی هدایت می‌کنید. در Agentic Engineering هدف، محدودهٔ تغییر، تست و بازبینی را هم به‌صراحت تعریف می‌کنید.|با یک پروژهٔ محلی آزمایشی شروع کنید. قبل از هر تغییری از Claude بخواهید ساختار آن را توضیح دهد.|16 6 20 30
-اولین درخواست|ابتدا بگویید چه می‌خواهید و از ابزار بخواهید پیش از کدنویسی دربارهٔ ابهام‌ها سؤال کند.|یک صفحهٔ نمایش پیشرفت پروژه تعریف کنید. درصد پیشرفت دقیقاً چگونه محاسبه می‌شود؟|17 16
-بررسی و برنامه‌ریزی|ابتدا فایل‌های مرتبط را پیدا کنید. سپس طرح را مرور کنید، تغییر کوچکی بدهید و بعد از بررسی، آن را در Git ثبت کنید.|برای نمایش پیشرفت، سه گام مجزا برای ورودی، محاسبه و نمایش تعریف کنید.|18 25 24
-تست و بازبینی کد|پیش از پذیرش کد، تفاوت نسخه‌ها و نتیجهٔ آزمون‌ها را ببینید. از مدل بخواهید تابع اصلی را خط به خط توضیح دهد.|صفر تسک، انجام دو تسک از پنج تسک و تکمیل همه را بیازمایید. کدام حالت نیاز به تصمیم شما دارد؟|19 23 21
-*ساخت یک ابزار کوچک|یک فایل CSV ساختگی حاوی نام و وضعیت تسک‌ها بسازید. از Claude Code یک صفحهٔ محلی برای خواندن آن بخواهید.|یک ردیف خراب اضافه کنید. بررسی کنید آیا خطا قابل فهم است و شمارش همچنان درست می‌ماند.|32 33 27
-تجربهٔ متخصصان|هنگام تماشای هر نمونه سه نکته را ثبت کنید. فرد چه چیزی را به مدل می‌سپارد؟ کجا دخالت می‌کند؟ نتیجه را چطور می‌سنجد؟|یک روش قابل تکرار از ویدئو انتخاب کنید و آن را در پروژهٔ خودتان به کار ببرید.|21 32 38
-Andrej Karpathy|برای استفادهٔ عمومی، دموی کارپاتی را ببینید. برای تغییر نقش برنامه‌نویس به سخنرانی و گفت‌وگوها بروید. این گفت‌وگوها لایوکدینگ نیستند.|روش تحقیق او را با روش استفاده‌اش از Cursor مقایسه کنید.|28 29 30 31
-Matt Pocock|مت پوکاک، سازندهٔ Total TypeScript، از سؤال‌های اولیه تا تعریف تسک و بازبینی کد را نشان می‌دهد.|در دموهای او یک تصمیم قبل از تولید کد و یک اصلاح پس از دیدن نمونه پیدا کنید.|26 27 22 23 24 25
-سازندگان Bun، Django و Pi|کار مشترک بوریس چرنی و جرد سامنر، ابزار شخصی سایمون ویلیسون و نگهداری Pi توسط ماریو زشنر را مقایسه کنید.|از هر نفر یک مثال دربارهٔ بررسی کیفیت خروجی یادداشت کنید.|21 32 33 34
-تیم‌های VS Code و Figma|ببینید تیم‌های توسعه و طراحی چطور از ایجنت‌ها و اتصال ابزارها در یک محیط مشترک استفاده می‌کنند.|در یک نمونه مشخص کنید انتقال کار از طراحی به کد کجا نیاز به بازبینی انسانی دارد.|35 36 37 38
-پروژهٔ پایانی|یک کار تکراری انتخاب کنید. می‌توانید داشبورد Excel یا CSV، ابزار مدیریت تسک، وب‌سایت شخصی، نمودار داده یا نمونهٔ یک محصول بسازید.|در محیط جدا و با دادهٔ ساختگی کار کنید. برای استفاده از داده یا کد داخلی بلو بانک، سیاست‌های شرکت را رعایت کنید.|27 32 25
-*تعریف مسئله|مخاطب، مسئله و معیار موفقیت را در یک پاراگراف مشخص کنید.|پرامپت پیشنهادی برای کپی‌کردن «می‌خواهم یک داشبورد مدیریت پروژه بسازم. تجربهٔ برنامه‌نویسی محدودی دارم. ابتدا دربارهٔ نیازم از من سؤال بپرس. سپس یک برنامهٔ اجرایی ساده پیشنهاد بده. بعد از تأیید من مرحله‌به‌مرحله کد بزن و در هر مرحله توضیح بده چه کاری انجام دادی، چرا و چطور می‌توانم نتیجه را تست کنم. از داده‌های ساختگی استفاده کن.»|26 25
-*ساخت نمونهٔ اولیه|با کوچک‌ترین قابلیت قابل نمایش شروع کنید. برای داشبورد، یک جدول و یک درصد پیشرفت کافی است.|دو نسخه بسازید و از یک همکار بخواهید بدون راهنمایی تشخیص دهد کدام پروژه عقب است.|27 22 16
-*آزمون و ارائه|یک اجرای عادی و یک حالت خطا نمایش دهید. قبل از ارائه، تغییرات کد و محدودیت‌های ابزار را مرور کنید.|در سه دقیقه مسئله، دموی ابزار، نتیجهٔ تست و یک محدودیت را توضیح دهید.|19 22 35
-پیگیری خبرها و روندها|هر هفته یک خبر و یک نمونهٔ عملی بررسی کنید. Oossa برای مرور فارسی و کانال‌های پوکاک و کارپاتی برای یادگیری‌اند. برای تحلیل مدیریتی نیز می‌توانید گزارش‌های McKinsey و Gartner را دنبال کنید.|خبر را با اعلامیهٔ اصلی مقایسه کنید. چه قابلیت تازه‌ای معرفی شده و چه چیزی را می‌توانید خودتان بیازمایید؟|39 40 41 4
-`.trim().split('\n').map(s=>s.split('|'))
-const name=i=>topics[i][0].replace(/^\*/,''),weeks=[0,10,20,25],week=i=>weeks.filter(x=>x<=i).length,topIds=[6,28,21,26,32,3,1,29,35,37]
+// Keep the original topic IDs so saved progress survives curriculum changes.
+const topics=Object.fromEntries(`
+0|مبانی هوش مصنوعی|تشخیص هرزنامه یک مسئلهٔ دسته‌بندی است. نوشتن پاسخ برای همان ایمیل نمونه‌ای از تولید متن است. هر دو کاربرد هوش مصنوعی‌اند.|0 2 4
+1|یادگیری ماشین و عمیق|در یادگیری ماشین، مدل از مثال‌ها الگو می‌گیرد. یادگیری عمیق از شبکه‌های عصبی چندلایه برای یادگیری همین الگوها استفاده می‌کند.|4 0
+2|هوش مصنوعی مولد|مدل مولد با تکیه بر الگوهای یادگرفته‌شده و ورودی فعلی، متن، تصویر یا کد می‌سازد. یک پاسخ روان ممکن است اشتباه باشد.|1 2
+3|مدل زبانی بزرگ (LLM)|مدل زبانی در هر گام میان توکن‌های احتمالی بعدی انتخاب می‌کند. این فرایند بارها تکرار می‌شود تا پاسخ کامل شود.|3 1
+5|کار با مدل‌های زبانی|برای یک خروجی قابل بررسی، هدف، اطلاعات لازم، محدودیت‌ها و شکل پاسخ را مشخص کنید.|27 14 52
+30|مقایسه، ارزیابی و انتخاب مدل‌ها|بنچمارک‌ها عملکرد مدل‌ها را روی مجموعه‌ای مشترک از مسائل مقایسه می‌کنند. برای انتخاب مدل، هزینه و سرعت پاسخ هم مهم‌اند. ارزیابی روی نمونه‌های واقعی نشان می‌دهد مدل چقدر به نیاز شما می‌خورد. مثلاً برای خلاصه‌سازی گزارش فارسی، حفظ اعداد و نام‌ها می‌تواند یکی از معیارهای موفقیت باشد.|45 46 44 47
+6|توکن و پنجرهٔ زمینه|توکن واحد پردازش متن است و می‌تواند بخشی از یک کلمه باشد. پنجرهٔ زمینه ظرفیت پردازش هم‌زمان پیام‌ها، فایل‌ها و پاسخ را محدود می‌کند.|8 3
+7|بازیابی اطلاعات (RAG)|سامانه ابتدا بخش‌های مرتبط از اسناد را پیدا می‌کند و سپس آن‌ها را در اختیار مدل می‌گذارد تا بر اساسشان پاسخ دهد.|41 42 43
+8|پرامپت‌نویسی|درخواست روشن شامل کار مورد نظر، مخاطب، منبع و قالب تحویل است. نمونهٔ خروجی مطلوب هم به مدل کمک می‌کند.|13 14 16
+10|ایجنت‌ها و ابزارها|برای گزارش پیشرفت، ایجنت مراحل را پیش می‌برد، ابزار اطلاعات را می‌گیرد، مدل متن می‌سازد و یک Skill می‌تواند قالب گزارش را تعیین کند. برای ارزیابی ایجنت، هم نتیجهٔ نهایی و هم نحوهٔ استفاده از ابزارها را می‌سنجیم.|5 6 7 12 48 53
+11|Agent و Subagent|ایجنت برای رسیدن به هدف بین تصمیم‌گیری، اجرای ابزار و بررسی نتیجه رفت‌وبرگشت می‌کند. یک ایجنت کمکی می‌تواند بخش مشخصی را مستقل بررسی کند.|7 30 37
+12|Tool Calling و MCP|فراخوانی ابزار یعنی مدل درخواست اجرای یک عملیات را می‌دهد. MCP روشی استاندارد برای معرفی و اتصال ابزارها و منابع داده به برنامه‌های AI است.|10 12 36 35
+13|Skills و Hooks|Skill دستورالعمل قابل استفادهٔ مجدد برای یک کار است. Hook عملیات مشخصی را با وقوع یک رویداد، مثلاً پس از تغییر یک فایل، اجرا می‌کند.|9 11 25
+15|کدنویسی با Claude Code|در Vibe Coding ایده را به زبان طبیعی هدایت می‌کنید. در Agentic Engineering هدف، محدودهٔ تغییر، تست و بازبینی را هم به‌صراحت تعریف می‌کنید.|15 5 19 29
+16|اولین درخواست|ابتدا بگویید چه می‌خواهید و از ابزار بخواهید پیش از کدنویسی دربارهٔ ابهام‌ها سؤال کند.|16 15
+17|بررسی و برنامه‌ریزی|ابتدا فایل‌های مرتبط را پیدا کنید. سپس طرح را مرور کنید، تغییر کوچکی بدهید و بعد از بررسی، آن را در Git ثبت کنید.|17 24 23
+18|تست و بازبینی کد|پیش از پذیرش کد، تفاوت نسخه‌ها و نتیجهٔ آزمون‌ها را ببینید. از مدل بخواهید تابع اصلی را خط به خط توضیح دهد.|18 22 20
+20|تجربهٔ متخصصان|این ویدئوها نشان می‌دهند متخصصان چه کارهایی را به مدل می‌سپارند، کجا دخالت می‌کنند و چطور نتیجه را می‌سنجند.|20 31 37
+21|Andrej Karpathy|برای استفادهٔ عمومی، دموی کارپاتی را ببینید. برای تغییر نقش برنامه‌نویس به سخنرانی و گفت‌وگوها بروید. این گفت‌وگوها لایوکدینگ نیستند.|27 28 29 30
+22|Matt Pocock|مت پوکاک، سازندهٔ Total TypeScript، از سؤال‌های اولیه تا تعریف تسک و بازبینی کد را نشان می‌دهد.|25 26 21 22 23 24 50
+23|سازندگان Bun، Django و Pi|این مجموعه شامل اجرای مشترک بوریس چرنی و جرد سامنر، ساخت ابزار شخصی سایمون ویلیسون و نگهداری Pi توسط ماریو زشنر است.|20 31 32 33
+24|تیم‌های VS Code و Figma|ببینید تیم‌های توسعه و طراحی چطور از ایجنت‌ها و اتصال ابزارها در یک محیط مشترک استفاده می‌کنند.|34 35 36 37
+31|Agentic Engineering Workflows|جورج هاتز در یک اجرای ضبط‌شده نشان می‌دهد چطور با ایجنت‌ها کد می‌زند. کون چن محیط کارش را از تنظیم حافظهٔ پروژه تا اجرای موازی چند ایجنت و بررسی تغییرات کد توضیح می‌دهد.|49 51
+29|پیگیری خبرها و روندها|برای مرور خبرها به فارسی، خبرنامهٔ Oossa و به انگلیسی، کانال مت وُلف را ببینید. نیک سارایف روی اتوماسیون، مت پوکاک روی کدنویسی و آندری کارپاتی روی سازوکار مدل‌ها تمرکز دارند.|38 54 55 39 40 4
+`.trim().split('\n').map(row=>{
+  const [id,title,description,refs]=row.split('|')
+  return [Number(id),[title,description,refs]]
+}))
+const branches=[[0,1,2,3],[5,30,6,7,8],[10,11,12,13],[15,16,17,18],[20,21,22,23,24,31]]
+const newsId=29, order=[...branches.flat(),newsId]
+const name=i=>topics[i][0],topIds=[5,27,20,25,31,3,1,28,34,36]
 let done=new Set(),key='bluAIroad.v1'
-try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
-function node(i){return '<button id="n'+i+'" class="node '+(i%5===0?'core':topics[i][0][0]==='*'?'lab':'')+(done.has(i)?' done':'')+'" onclick="topic('+i+')">'+(i%5?'<i></i>':'<b>'+ (done.has(i)?'✓':String(i/5+1).padStart(2,'0'))+'</b>')+'<span dir="auto">'+name(i)+'</span></button>'}
+try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>order.includes(i)))}catch{}
+const arrow='<svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg>'
+function node(i){
+  const group=branches.findIndex(ids=>ids[0]===i),core=group>=0
+  const count=topics[i][2].trim().split(/\s+/).length
+  const hint=core?fa(branches[group].length-1)+' زیرموضوع':'درس · '+fa(count)+' منبع'
+  const state=done.has(i)?'✓ تکمیل شد · ':''
+  const button=`<button id="n${i}" class="node ${core?'core':''}${done.has(i)?' done':''}" aria-haspopup="dialog" aria-controls="modal" onclick="topic(${i})">
+    ${core?'<b>'+fa(group+1)+'</b>':''}
+    <span class="copy"><span dir="auto">${name(i)}</span><small>${state}${hint}</small></span>${arrow}
+  </button>`
+  return core?button:'<div class="leaf">'+button+'</div>'
+}
+function parentLink(i){
+  const parent=branches.find(ids=>ids.includes(i))?.[0]
+  if(parent===undefined||parent===i)return ''
+  return `<div class="related"><h3>موضوع اصلی</h3><button onclick="topic(${parent})"><bdi>${done.has(parent)?'✓ ':''}${name(parent)}</bdi>${arrow}</button></div>`
+}
 function render(){
-let out='<button class="start" onclick="topic(next())">'+(done.size===30?'مرور مسیر':done.size?'ادامهٔ مسیر':'شروع مسیر')+' ↓</button>'
-for(let i=0;i<30;i+=5){
-if(weeks.includes(i))out+='<div class="week" id="w'+week(i)+'">هفتهٔ '+['اول','دوم','سوم','چهارم'][week(i)-1]+'</div>'
-out+='<section><svg class="wires" viewBox="0 0 1000 198" preserveAspectRatio="none"><path d="M288 64 C332 64 316 99 366 99 M288 134 C332 134 316 99 366 99 M712 64 C668 64 684 99 634 99 M712 134 C668 134 684 99 634 99"/></svg><div class="stack">'+node(i+1)+node(i+2)+'</div>'+node(i)+'<div class="stack">'+node(i+3)+node(i+4)+'</div></section>'}
-road.innerHTML=out+'<button class="start" onclick="topic(29)">یادگیری مستمر ↗</button>'
-counter.textContent=fa(done.size)+' از ۳۰';pct.textContent=bar.style.width=Math.round(done.size/30*100)+'%';pct.textContent=fa(Math.round(done.size/30*100))+'٪'}
-function next(){return topics.findIndex((t,i)=>!done.has(i))<0?0:topics.findIndex((t,i)=>!done.has(i))}
-function show(title,html){label.textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+let out='<button class="start" onclick="topic(next())">'+(done.size===order.length?'مرور مسیر':done.size?'ادامهٔ مسیر':'شروع مسیر')+' ↓</button>'
+for(const ids of branches){
+  const five=ids.length===6
+  const left=five?'M288 33.33 H310 Q330 33.33 330 53 V147 Q330 166.67 310 166.67 H288 M288 100 H372':ids.length===4?'M288 100 H372':'M288 50 H310 Q330 50 330 70 V130 Q330 150 310 150 H288 M330 100 H372'
+  out+=`<section class="branch${five?' five':''}" aria-labelledby="n${ids[0]}">
+    <svg class="wires" aria-hidden="true" viewBox="0 0 1000 200" preserveAspectRatio="none">
+      <path d="${left} M712 50 H690 Q670 50 670 70 V130 Q670 150 690 150 H712 M670 100 H628"/>
+    </svg>
+    ${ids.map(node).join('')}
+  </section>`
+}
+road.innerHTML=out+`<button class="start" id="n${newsId}" aria-haspopup="dialog" onclick="topic(${newsId})">${done.has(newsId)?'✓ ':''}${name(newsId)} ↗</button>`
+counter.textContent=fa(done.size)+' از '+fa(order.length)
+const progress=Math.round(done.size/order.length*100)
+bar.style.width=progress+'%'
+pct.textContent=fa(progress)+'٪'
+}
+function next(){return order.find(i=>!done.has(i))??order[0]}
+function show(title,html){label.textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();else modal.querySelector(".close").focus();modal.scrollTop=0}
 function link(i){let [t,u,d,c]=resources[i];u=u.startsWith('@')?u.replace('@',academy):u.startsWith('http')?u:yt+u
 return '<div class="item"><a dir="auto" target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a><small>'+(d.includes('فارسی')?'':'انگلیسی • ')+d+'</small><div>'+(c?c.split(',').map(p=>{let ts=p.split(' ')[0],s=ts.split(':').reduce((n,x)=>60*n+Number(x),0);return '<a class="chapter" target="_blank" rel="noreferrer" href="'+u+'&amp;t='+s+'s"><bdi>'+ts+'</bdi> '+p.slice(ts.length)+'</a>'}).join(''):'')+'</div></div>'}
-function topic(i){let [t,d,q,r]=topics[i];show('هفتهٔ '+fa(week(i))+'   /   موضوع '+fa(i+1)+' از ۳۰','<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><p class="tip">'+q+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button><h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+((i+1)%30)+')">بعدی ← '+name((i+1)%30)+'</button>')}
+function topic(i){const [,d,r]=topics[i],position=order.indexOf(i),following=order[(position+1)%order.length];show('موضوع '+fa(position+1)+' از '+fa(order.length),'<h2 dir="auto">'+name(i)+'</h2><p>'+d+'</p><button class="primary" onclick="toggle('+i+')">'+(done.has(i)?'بازگرداندن به فهرست مطالعه':'تکمیل این موضوع  ✓')+'</button>'+(i===newsId?'<a href="#news" onclick="modal.close()" style="display:block;margin:16px 0">مشاهدهٔ ۲۵ منبع و کانال در پیوست ↓</a>':'')+parentLink(i)+'<h3>منابع پیشنهادی</h3>'+r.split(' ').map(link).join('')+'<button class="jump" onclick="topic('+following+')">بعدی ← '+name(following)+'</button>')}
 function update(){try{localStorage.setItem(key,JSON.stringify([...done]))}catch{save.textContent='پیشرفت فقط تا بستن این صفحه باقی می‌ماند.'}modal.close();render()}
 function toggle(i){done.has(i)?done.delete(i):done.add(i);update();document.getElementById('n'+i).focus({preventScroll:true})}
 function resetAll(){show('بازنشانی','<p>تمام علامت‌های تکمیل از این مرورگر پاک شوند؟</p><button class="primary" onclick="done.clear();update()">پاک کردن پیشرفت</button><button class="jump" onclick="modal.close()">انصراف</button>')}
-function library(){show('کتابخانهٔ منابع','<h2>منابع یادگیری</h2><div class="filters"><input aria-label="جست‌وجو" id="query" placeholder="جست‌وجوی عنوان یا نام…" oninput="filterList()"><select aria-label="گروه" id="group" onchange="filterList()">'+['همه','۱۰ انتخاب برتر','فارسی','CIO','Executive Leader','اجرای زنده','دوره','کانال'].map(s=>'<option>'+s+'</option>').join('')+'</select></div><small>پیوندها و زمان‌ها از فهرست قبلی منتقل شده‌اند و دوباره بررسی نشده‌اند.</small><h3 id="count"></h3><div id="results"></div>');filterList()}
-function filterList(){let g=group.selectedIndex,ids=({1:topIds,3:[6,21,26,32,34,35,37,19,24,36],4:[0,1,3,28,29,32,38,27,39]})[g]||resources.map((r,i)=>i);ids=ids.filter(i=>resources[i].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())&&(![2,5,6,7].includes(g)||resources[i][2].includes(group.value)));count.textContent=ids.length?fa(ids.length)+' منبع':'نتیجه‌ای پیدا نشد';results.innerHTML=ids.map(link).join('')}
-function plan(){show('برنامهٔ ۴ هفته‌ای','<h2>از یادگیری تا ارائهٔ پروژه</h2><p>زمان پیشنهادی را بین یادگیری مفاهیم (۳۰٪)، تمرین عملی (۴۰٪) و دنبال کردن تحولات (۳۰٪) تقسیم کنید.</p>'+['مبانی و کار با مدل‌ها','ایجنت‌ها و Claude Code','روش کار متخصصان','پروژه و ارائه'].map((t,j)=>'<div class="item"><button class="jump" onclick="modal.close();document.getElementById(\'w'+(j+1)+'\').scrollIntoView()">هفتهٔ '+fa(j+1)+' • '+t+' ←</button>'+['دو درس اندرو ان‌جی، ویدئوی 3Blue1Brown و آموزش یک مدل تصویری','درس‌های Claude Code، زمینه و ایجنت‌ها، MCP و Skills و مرور مقالهٔ فارسی','اجرای بوریس و جرد، ابزار سایمون، پنج مهارت مت و دموی کارپاتی','تعریف نیاز، ساخت نمونه، بازبینی و تست کد، ارائهٔ نهایی'][j]+'</div>').join('')+'<p class="tip">برای CIO روی ساخت پروژه و کنترل کیفیت تمرکز کنید. برای مدیر اجرایی، شناخت قابلیت‌ها و تبدیل یک مسئله به نمونهٔ عملی را در اولویت بگذارید. در بخش منابع می‌توانید فهرست هر نقش را ببینید.</p>')}
+function library(){show('کتابخانهٔ منابع','<h2>منابع یادگیری</h2><div class="filters"><input aria-label="جست‌وجو" id="query" placeholder="جست‌وجوی عنوان یا نام…" oninput="filterList()"><select aria-label="گروه" id="group" onchange="filterList()">'+['همه','۱۰ انتخاب برتر','فارسی','اجرای زنده','دوره','کانال'].map(s=>'<option>'+s+'</option>').join('')+'</select></div><small>پیوندها و زمان‌ها از فهرست قبلی منتقل شده‌اند و دوباره بررسی نشده‌اند.</small><h3 id="count"></h3><div id="results"></div>');filterList()}
+function filterList(){let g=group.selectedIndex,ids=g===1?topIds:resources.map((r,i)=>i);ids=ids.filter(i=>resources[i].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())&&(g<2||resources[i][2].includes(group.value)));count.textContent=ids.length?fa(ids.length)+' منبع':'نتیجه‌ای پیدا نشد';results.innerHTML=ids.map(link).join('')}
 modal.onclick=e=>{if(e.target===modal)modal.close()};render()
 </script></body></html>
